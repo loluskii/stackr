@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackr — Africa's home for paid newsletters</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0F0E0C;--ink-mid:#3B3731;--cream:#FAFAF5;--cream-mid:#F0EDE4;
+  --cream-deep:#E8E3D9;--white:#FEFEF9;--amber:#E8952A;--amber-h:#D4821A;
+  --amber-l:#FEF3C7;--amber-b:#FCD34D;--muted:#6B6459;--dim:#9A9289;
+  --border:#E2DDD3;--r:10px;--rl:20px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,.serif{font-family:'Fraunces',serif}
+a{color:inherit;text-decoration:none}
+
+/* Grain texture overlay */
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.4}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(250,250,245,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nlogo{font-family:'Fraunces',serif;font-weight:700;font-size:1.5rem;letter-spacing:-.5px;color:var(--ink)}
+.nlogo span{color:var(--amber)}
+.nlinks{display:flex;gap:2rem;list-style:none}
+.nlinks a{font-size:.875rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nlinks a:hover{color:var(--ink)}
+.nlinks a.active{color:var(--ink);border-bottom:2px solid var(--amber);padding-bottom:2px}
+.ncta{background:var(--ink);color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:.9rem;padding:.6rem 1.5rem;border-radius:100px;transition:background .2s,transform .2s}
+.ncta:hover{background:var(--ink-mid);transform:translateY(-1px)}
+
+/* HERO */
+.hero{background:var(--cream);padding:10rem 3rem 6rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+
+/* Decorative amber blob */
+.hero-blob{position:absolute;top:-10%;right:-5%;width:580px;height:580px;background:radial-gradient(circle,rgba(232,149,42,.08) 0%,transparent 65%);border-radius:50%;pointer-events:none}
+.hero-blob-2{position:absolute;bottom:-15%;left:-8%;width:400px;height:400px;background:radial-gradient(circle,rgba(232,149,42,.05) 0%,transparent 65%);border-radius:50%;pointer-events:none}
+
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+
+.hero-text{}
+.hero-eyebrow{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+.eyebrow-line{width:24px;height:1px;background:var(--amber)}
+
+.hero h1{font-size:clamp(2.8rem,5vw,5rem);font-weight:400;line-height:1.08;letter-spacing:-1.5px;color:var(--ink);margin-bottom:1.75rem}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero h1 strong{font-weight:700}
+
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:44ch;line-height:1.75;margin-bottom:2.5rem}
+.hero-sub strong{color:var(--ink);font-weight:500}
+
+.hero-cta-row{display:flex;align-items:center;gap:1.25rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.btn-ink{background:var(--ink);color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:1rem;padding:.9rem 2rem;border-radius:100px;border:none;cursor:pointer;display:inline-block;transition:background .2s,transform .2s}
+.btn-ink:hover{background:var(--ink-mid);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-weight:500;font-size:.9rem;padding:.8rem 1.75rem;border-radius:100px;border:1.5px solid var(--border);cursor:pointer;display:inline-block;transition:all .2s}
+.btn-outline:hover{border-color:var(--ink);color:var(--ink)}
+
+.hero-proof{display:flex;align-items:center;gap:1rem}
+.proof-avatars{display:flex}
+.proof-av{width:30px;height:30px;border-radius:50%;border:2px solid var(--cream);margin-right:-8px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:600;color:#fff}
+.proof-av:nth-child(1){background:#8B5E3C}
+.proof-av:nth-child(2){background:#2D6A4F}
+.proof-av:nth-child(3){background:#1B4F8A}
+.proof-av:nth-child(4){background:#7B3F6E}
+.proof-text{font-size:.8rem;color:var(--muted);line-height:1.4}
+.proof-text strong{color:var(--ink);font-weight:600;display:block}
+
+/* NEWSLETTER PREVIEW MOCK */
+.nm-wrap{position:relative}
+.nm-float{position:absolute;top:-20px;right:-20px;background:var(--amber);color:var(--ink);font-family:'Fraunces',serif;font-weight:700;font-size:.8rem;padding:.4rem .9rem;border-radius:100px;white-space:nowrap;transform:rotate(3deg)}
+.newsletter-mock{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;box-shadow:0 20px 60px rgba(15,14,12,.08),0 4px 16px rgba(15,14,12,.04)}
+.nm-bar{background:var(--cream-mid);border-bottom:1px solid var(--border);padding:.65rem 1.25rem;display:flex;align-items:center;gap:.5rem}
+.nm-dot{width:9px;height:9px;border-radius:50%}
+.nm-dot-r{background:#FF5F56}.nm-dot-y{background:#FFBD2E}.nm-dot-g{background:#27C93F}
+.nm-content{padding:1.75rem 1.75rem 0}
+.nm-pub{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.nm-pub-name{font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;color:var(--ink)}
+.nm-issue{font-size:.72rem;color:var(--dim)}
+.nm-headline{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:.85rem}
+.nm-preview{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:.85rem}
+.nm-preview-fade{background:linear-gradient(to bottom,transparent,var(--white));height:40px;margin:-20px -1.75rem 0;padding:0 1.75rem}
+.nm-gate{background:var(--cream);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.25rem 1.75rem;text-align:center}
+.nm-gate-lbl{font-size:.72rem;color:var(--muted);margin-bottom:.6rem}
+.nm-sub-btn{background:var(--amber);color:var(--white);font-family:'Fraunces',serif;font-weight:700;font-size:.85rem;padding:.55rem 1.25rem;border-radius:100px;display:inline-block;transition:background .2s}
+.nm-sub-btn:hover{background:var(--amber-h)}
+.nm-footer{padding:.85rem 1.75rem;display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--dim)}
+.nm-readers{display:flex;align-items:center;gap:.35rem}
+.nm-dot-live{width:5px;height:5px;background:#34D399;border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* STATS BAR */
+.stats-bar{background:var(--ink);padding:2rem 3rem}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.stat{text-align:center;padding:.5rem 2rem;border-right:1px solid rgba(255,255,255,.08)}
+.stat:last-child{border-right:none}
+.sn{font-family:'Fraunces',serif;font-weight:400;font-size:2.2rem;color:var(--cream);letter-spacing:-1px}
+.sl{font-size:.78rem;color:rgba(255,255,255,.35);margin-top:.2rem}
+
+/* PROBLEM */
+.problem-sec{background:var(--white);border-bottom:1px solid var(--border);padding:7rem 3rem}
+.prob-inner{max-width:1200px;margin:0 auto}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;margin-top:3rem}
+.plabel{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.problem-sec h2{font-size:clamp(2rem,4vw,3.5rem);font-weight:400;letter-spacing:-1.5px;line-height:1.1;color:var(--ink);margin-bottom:1rem}
+.problem-sec h2 em{font-style:italic;color:var(--amber)}
+.prob-sub{font-size:1rem;color:var(--muted);max-width:44ch;line-height:1.75}
+.pain-list{display:flex;flex-direction:column;gap:1.5rem}
+.pain-item{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+.pain-num{font-family:'Fraunces',serif;font-size:2.5rem;font-weight:300;color:var(--border);line-height:1;letter-spacing:-1px}
+.pain-body h3{font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:.35rem}
+.pain-body p{font-size:.875rem;color:var(--muted);line-height:1.65}
+.pain-tag{display:inline-block;margin-top:.6rem;font-size:.7rem;font-weight:500;color:var(--amber);background:var(--amber-l);padding:.2rem .65rem;border-radius:4px}
+
+/* HOW IT WORKS */
+.how-sec{background:var(--cream-mid);border-bottom:1px solid var(--border);padding:7rem 3rem}
+.how-inner{max-width:1200px;margin:0 auto}
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3.5rem;position:relative}
+.how-steps::before{content:'';position:absolute;top:2.2rem;left:calc(16.66% + 1rem);right:calc(16.66% + 1rem);height:1px;background:var(--border);z-index:0}
+.how-step{text-align:center;position:relative;z-index:1}
+.how-step-num{width:44px;height:44px;background:var(--white);border:1.5px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;color:var(--ink);position:relative}
+.how-step.active .how-step-num{background:var(--amber);border-color:var(--amber);color:var(--white)}
+.how-step h3{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;color:var(--ink);margin-bottom:.5rem}
+.how-step p{font-size:.875rem;color:var(--muted);line-height:1.65;max-width:22ch;margin:0 auto}
+.how-step-time{display:inline-block;margin-top:.75rem;font-size:.7rem;font-weight:500;color:var(--amber);background:var(--amber-l);border:1px solid var(--amber-b);padding:.2rem .65rem;border-radius:4px}
+
+/* FEATURES */
+.features-sec{background:var(--cream);border-bottom:1px solid var(--border);padding:7rem 3rem}
+.feat-inner{max-width:1200px;margin:0 auto}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3rem;border:1px solid var(--border);border-radius:var(--rl);overflow:hidden}
+.feat-item{padding:2rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--white);transition:background .2s}
+.feat-item:hover{background:var(--cream)}
+.feat-item:nth-child(3n){border-right:none}
+.feat-item:nth-child(4),.feat-item:nth-child(5),.feat-item:nth-child(6){border-bottom:none}
+.feat-icon{font-size:1.5rem;margin-bottom:1rem;display:block}
+.feat-item h3{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;color:var(--ink);margin-bottom:.5rem}
+.feat-item p{font-size:.85rem;color:var(--muted);line-height:1.65}
+
+/* CREATOR SPOTLIGHTS */
+.creators-sec{background:var(--white);border-bottom:1px solid var(--border);padding:7rem 3rem}
+.creators-inner{max-width:1200px;margin:0 auto}
+.creators-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem;margin-top:3rem}
+.creator-card{background:var(--cream);border:1px solid var(--border);border-radius:var(--rl);padding:2rem;transition:border-color .2s,transform .2s}
+.creator-card:hover{border-color:var(--amber-b);transform:translateY(-3px)}
+.cc-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.cc-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:1rem;color:#fff;flex-shrink:0}
+.cc-av-1{background:#8B5E3C}.cc-av-2{background:#2D6A4F}
+.cc-name{font-family:'Fraunces',serif;font-weight:700;font-size:1rem;color:var(--ink)}
+.cc-nl{font-size:.75rem;color:var(--muted)}
+.cc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:1.5rem;background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.cc-stat{padding:.75rem;text-align:center;border-right:1px solid var(--border)}
+.cc-stat:last-child{border-right:none}
+.cc-stat-num{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;color:var(--ink);letter-spacing:-.5px}
+.cc-stat-lbl{font-size:.65rem;color:var(--dim);margin-top:.1rem}
+.cc-quote{font-size:.9rem;color:var(--muted);line-height:1.7;font-style:italic;margin-bottom:1rem}
+.cc-quote::before{content:'"';font-family:'Fraunces',serif;font-size:2rem;color:var(--amber-b);line-height:0;vertical-align:-.5rem;margin-right:.2rem}
+.cc-niche{font-size:.72rem;color:var(--dim)}
+
+/* PRICING */
+.pricing-sec{background:var(--cream-mid);border-bottom:1px solid var(--border);padding:7rem 3rem}
+.pricing-inner{max-width:900px;margin:0 auto;text-align:center}
+.pricing-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;text-align:left}
+.pcard{background:var(--white);border:1.5px solid var(--border);border-radius:var(--rl);padding:2.25rem;transition:transform .2s}
+.pcard:hover{transform:translateY(-3px)}
+.pcard.feat{background:var(--ink);border-color:var(--ink)}
+.ptag{font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.feat .ptag{color:rgba(255,255,255,.35)}
+.pbig{font-family:'Fraunces',serif;font-size:3rem;font-weight:400;letter-spacing:-2px;color:var(--ink);line-height:1}
+.feat .pbig{color:var(--cream)}
+.pbig span{font-size:.9rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.pfee{font-size:.85rem;color:var(--amber);margin:.4rem 0 1rem;font-weight:500}
+.feat .pfee{color:var(--amber-b)}
+.pdesc{font-size:.85rem;color:var(--muted);line-height:1.6;padding-bottom:1.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.feat .pdesc{color:#64748B;border-color:rgba(255,255,255,.08)}
+.plist{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.plist li{display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--muted)}
+.feat .plist li{color:#94A3B8}
+.plist li::before{content:'→';color:var(--amber);flex-shrink:0}
+.pcard-btn{display:block;text-align:center;margin-top:1.75rem;padding:.8rem;border-radius:100px;font-family:'Fraunces',serif;font-weight:700;font-size:.9rem;transition:all .2s}
+.pb-outline{border:1.5px solid var(--ink);color:var(--ink)}
+.pb-outline:hover{background:var(--ink);color:var(--cream)}
+.pb-solid{background:var(--amber);color:var(--white);border:1.5px solid var(--amber)}
+.pb-solid:hover{background:var(--amber-h)}
+
+/* EDITORIAL CTA */
+.cta-sec{background:var(--cream);padding:8rem 3rem;position:relative;overflow:hidden;border-top:1px solid var(--border)}
+.cta-blob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(232,149,42,.07) 0%,transparent 70%);pointer-events:none}
+.cta-inner{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.cta-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:.6rem}
+.cta-sec h2{font-size:clamp(2.5rem,5vw,5rem);font-weight:400;letter-spacing:-2px;line-height:1.06;color:var(--ink);margin-bottom:1.25rem}
+.cta-sec h2 em{font-style:italic;color:var(--amber)}
+.cta-sub{font-size:1.05rem;color:var(--muted);max-width:44ch;margin:0 auto 2.5rem;line-height:1.75}
+.cta-note{font-size:.78rem;color:var(--dim);margin-top:1rem}
+
+/* FOOTER */
+footer{background:var(--ink);padding:3rem}
+.fi{max-width:1200px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.footer-brand .flogo{font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;color:var(--cream)}
+.footer-brand .flogo span{color:var(--amber)}
+.footer-brand p{font-size:.82rem;color:rgba(255,255,255,.3);margin-top:.5rem;max-width:28ch;line-height:1.6}
+.footer-links-group{display:flex;gap:4rem;flex-wrap:wrap}
+.footer-col h4{font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-col a{font-size:.82rem;color:rgba(255,255,255,.35);transition:color .2s}
+.footer-col a:hover{color:rgba(255,255,255,.7)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;font-size:.72rem;color:rgba(255,255,255,.2);flex-wrap:wrap;gap:1rem}
+
+/* UTILITIES */
+.reveal{opacity:0;transform:translateY(24px)}
+.slbl{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1rem}
+.sec-head h2{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:400;letter-spacing:-1.5px;line-height:1.1;color:var(--ink);margin-bottom:.75rem}
+.sec-head h2 em{font-style:italic;color:var(--amber)}
+.sec-head p{color:var(--muted);font-size:1.05rem;max-width:52ch;line-height:1.7}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}.nlinks{display:none}
+  .hero-inner,.prob-grid{grid-template-columns:1fr;gap:3rem}
+  .hero{padding:8rem 1.5rem 5rem}
+  .how-steps{grid-template-columns:1fr;gap:2rem}.how-steps::before{display:none}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .feat-item:nth-child(2n){border-right:none}.feat-item:nth-child(5){border-bottom:1px solid var(--border)}
+  .creators-grid{grid-template-columns:1fr}
+  .pricing-cards{grid-template-columns:1fr}
+  .problem-sec,.how-sec,.features-sec,.creators-sec,.pricing-sec,.cta-sec{padding:5rem 1.5rem}
+  footer{padding:2rem 1.5rem}
+  .footer-top{flex-direction:column;gap:2rem}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="stackr.html" class="nlogo">Stackr<span>.</span></a>
+  <ul class="nlinks">
+    <li><a href="stackr.html" class="active">Home</a></li>
+    <li><a href="stackr-product.html">Product</a></li>
+    <li><a href="stackr-pricing.html">Pricing</a></li>
+    <li><a href="stackr-stories.html">Stories</a></li>
+    <li><a href="stackr-about.html">About</a></li>
+  </ul>
+  <a href="#cta" class="ncta">Start writing</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow" id="heyebrow"><span class="eyebrow-line"></span>For African writers</div>
+      <h1 id="hh1">Get paid for your writing.<br><em>By your African readers.</em></h1>
+      <p class="hero-sub" id="hsub">Stackr lets you publish a paid newsletter and collect subscriptions from readers in <strong>Naira, Cedis, or USD</strong> — with same-day payouts to your bank. No Stripe. No frozen accounts.</p>
+      <div class="hero-cta-row" id="hcta">
+        <a href="#cta" class="btn-ink">Start your newsletter →</a>
+        <a href="#creators" class="btn-outline">See who's earning</a>
+      </div>
+      <div class="hero-proof" id="hproof">
+        <div class="proof-avatars">
+          <div class="proof-av">FA</div>
+          <div class="proof-av">KO</div>
+          <div class="proof-av">AN</div>
+          <div class="proof-av">YA</div>
+        </div>
+        <div class="proof-text">
+          <strong>2,400 African writers</strong>
+          earning on Stackr right now
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER MOCK -->
+    <div class="nm-wrap reveal" id="hmock">
+      <div class="nm-float">Live on Stackr ✓</div>
+      <div class="newsletter-mock">
+        <div class="nm-bar">
+          <span class="nm-dot nm-dot-r"></span>
+          <span class="nm-dot nm-dot-y"></span>
+          <span class="nm-dot nm-dot-g"></span>
+        </div>
+        <div class="nm-content">
+          <div class="nm-pub">
+            <div class="nm-pub-name">The Lagos Letter</div>
+            <div class="nm-issue">Issue #47 · Paid</div>
+          </div>
+          <div class="nm-headline">Nigeria's startup winter: who survives and why the survivors matter</div>
+          <div class="nm-preview">The correction was inevitable. Between 2020 and 2023, Nigerian startups raised over $3 billion. This year, that number collapsed. But in the rubble, something interesting is happening to the companies that are still standing...</div>
+        </div>
+        <div class="nm-fade" style="height:30px;background:linear-gradient(to bottom,transparent,var(--white));margin-top:-15px"></div>
+        <div class="nm-gate">
+          <div class="nm-gate-lbl">This is a subscriber-only post</div>
+          <a href="#" class="nm-sub-btn">Subscribe for ₦2,500/month</a>
+        </div>
+        <div class="nm-footer">
+          <span class="nm-readers"><span class="nm-dot-live"></span>2,340 readers</span>
+          <span>47 issues · ₦186k/month</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="sn" data-target="2400" data-suffix="+">0</div><div class="sl">Active newsletters</div></div>
+    <div class="stat"><div class="sn" data-prefix="₦" data-target="48" data-suffix="M+">₦0</div><div class="sl">Paid out to creators</div></div>
+    <div class="stat"><div class="sn" data-target="94" data-suffix="k+">0</div><div class="sl">Paying subscribers</div></div>
+    <div class="stat"><div class="sn">Same day</div><div class="sl">Payouts to your bank</div></div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<div class="problem-sec">
+  <div class="prob-inner">
+    <div class="sec-head">
+      <div class="slbl reveal">The problem</div>
+      <h2 class="reveal">The tools exist. <em>They just don't work for you.</em></h2>
+      <p class="reveal">Substack, Patreon, Gumroad — they were built for writers with US bank accounts and readers with foreign cards. You have neither. Stackr was built for exactly this gap.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="pain-list">
+        <div class="pain-item reveal">
+          <div class="pain-num">01</div>
+          <div class="pain-body">
+            <h3>Substack doesn't pay Nigerian banks</h3>
+            <p>You can write on Substack. Your readers can even subscribe. But Substack pays via Stripe, which doesn't support NGN payouts. Your money sits inaccessible.</p>
+            <span class="pain-tag">Substack · Stripe issue</span>
+          </div>
+        </div>
+        <div class="pain-item reveal">
+          <div class="pain-num">02</div>
+          <div class="pain-body">
+            <h3>Your African readers can't pay with foreign cards</h3>
+            <p>Most of your audience doesn't have a Visa or Mastercard that works with international platforms. Patreon and Gumroad lose you 60–80% of potential subscribers at checkout.</p>
+            <span class="pain-tag">Patreon · Gumroad issue</span>
+          </div>
+        </div>
+        <div class="pain-item reveal">
+          <div class="pain-num">03</div>
+          <div class="pain-body">
+            <h3>Selar handles products — not newsletters</h3>
+            <p>Selar is excellent for selling digital products. But it has no native email delivery, no subscriber management, and no editorial publishing workflow. It's a store, not a newsletter platform.</p>
+            <span class="pain-tag">Selar · Mainstack issue</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="display:flex;flex-direction:column;justify-content:center">
+        <div style="background:var(--cream-mid);border:1px solid var(--border);border-radius:var(--rl);padding:2rem">
+          <div class="slbl" style="margin-bottom:1.5rem">What Stackr gives you instead</div>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div style="display:flex;align-items:flex-start;gap:.75rem">
+              <span style="color:var(--amber);font-size:1.1rem;flex-shrink:0;margin-top:.1rem">✓</span>
+              <div><strong style="font-size:.9rem;color:var(--ink);display:block;margin-bottom:.2rem">Accept subscriptions in Naira, Cedis, or USD</strong><span style="font-size:.82rem;color:var(--muted)">Your readers pay locally. You get paid locally. No currency gymnastics.</span></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem">
+              <span style="color:var(--amber);font-size:1.1rem;flex-shrink:0;margin-top:.1rem">✓</span>
+              <div><strong style="font-size:.9rem;color:var(--ink);display:block;margin-bottom:.2rem">Built-in email delivery — no MailChimp needed</strong><span style="font-size:.82rem;color:var(--muted)">Write, schedule, and send your newsletter entirely inside Stackr.</span></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem">
+              <span style="color:var(--amber);font-size:1.1rem;flex-shrink:0;margin-top:.1rem">✓</span>
+              <div><strong style="font-size:.9rem;color:var(--ink);display:block;margin-bottom:.2rem">Same-day payouts to any Nigerian or Ghanaian bank</strong><span style="font-size:.82rem;color:var(--muted)">Earnings hit your account the same day. No 14-day waiting periods.</span></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem">
+              <span style="color:var(--amber);font-size:1.1rem;flex-shrink:0;margin-top:.1rem">✓</span>
+              <div><strong style="font-size:.9rem;color:var(--ink);display:block;margin-bottom:.2rem">No frozen accounts, no payout denials</strong><span style="font-size:.82rem;color:var(--muted)">We don't use the same rails as Selar. Different infrastructure, different reliability.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-sec" id="how">
+  <div class="how-inner">
+    <div class="sec-head">
+      <div class="slbl reveal">How it works</div>
+      <h2 class="reveal">From first draft to <em>first payment.</em></h2>
+      <p class="reveal">Stackr handles everything between your writing and your bank account. You focus on the words.</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="how-step-num">1</div>
+        <h3>Create your newsletter</h3>
+        <p>Pick a name, write a short description, set your subscription price in Naira, Cedis, or USD.</p>
+        <span class="how-step-time">⚡ Under 5 minutes</span>
+      </div>
+      <div class="how-step active reveal">
+        <div class="how-step-num">2</div>
+        <h3>Write and publish</h3>
+        <p>Use our clean editor to write issues. Decide what's free and what's paid. Send to your list.</p>
+        <span class="how-step-time">Your pace, your schedule</span>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">3</div>
+        <h3>Get paid same day</h3>
+        <p>Readers subscribe, you get notified. Payouts land in your bank account the same day — every time.</p>
+        <span class="how-step-time">Same-day payouts</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features-sec" id="features">
+  <div class="feat-inner">
+    <div class="sec-head">
+      <div class="slbl reveal">Features</div>
+      <h2 class="reveal">Everything a serious writer needs. <em>Nothing they don't.</em></h2>
+      <p class="reveal">We built Stackr around one question: what does an African newsletter writer actually need to grow a sustainable income?</p>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat-item">
+        <span class="feat-icon">✍️</span>
+        <h3>Clean writing editor</h3>
+        <p>A distraction-free editor built for long-form writing. Rich text, embeds, images — everything you need, nothing you don't.</p>
+      </div>
+      <div class="feat-item">
+        <span class="feat-icon">💳</span>
+        <h3>Local payment collection</h3>
+        <p>Accept subscriptions via Paystack, Flutterwave, or direct bank transfer. Readers pay in Naira or Cedis — no foreign card required.</p>
+      </div>
+      <div class="feat-item">
+        <span class="feat-icon">📨</span>
+        <h3>Built-in email delivery</h3>
+        <p>Write your issue, hit send. Stackr handles email delivery, bounce management, and open tracking. No MailChimp account needed.</p>
+      </div>
+      <div class="feat-item">
+        <span class="feat-icon">👥</span>
+        <h3>Subscriber management</h3>
+        <p>See your full subscriber list, filter by free vs. paid, track churn, and manage access — all from one clean dashboard.</p>
+      </div>
+      <div class="feat-item">
+        <span class="feat-icon">📊</span>
+        <h3>Revenue analytics</h3>
+        <p>Track your MRR, open rates, subscriber growth, and payout history. Know exactly what's working and where you're losing readers.</p>
+      </div>
+      <div class="feat-item">
+        <span class="feat-icon">🔗</span>
+        <h3>Referral program</h3>
+        <p>Let your readers grow your list for you. Built-in referral tracking with automatic reward delivery for writers who go viral.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CREATOR SPOTLIGHTS -->
+<div class="creators-sec" id="creators">
+  <div class="creators-inner">
+    <div class="sec-head">
+      <div class="slbl reveal">Creator spotlights</div>
+      <h2 class="reveal">Writers earning on <em>their own terms.</em></h2>
+      <p class="reveal">Real newsletters, real payouts, real African readers. These are writers who stopped waiting for Stripe to fix their payouts.</p>
+    </div>
+    <div class="creators-grid">
+      <div class="creator-card reveal">
+        <div class="cc-header">
+          <div class="cc-avatar cc-av-1">FA</div>
+          <div>
+            <div class="cc-name">Funmi Adeyemi</div>
+            <div class="cc-nl">The Lagos Letter · Business & Finance</div>
+          </div>
+        </div>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="cc-stat-num">2,340</div><div class="cc-stat-lbl">subscribers</div></div>
+          <div class="cc-stat"><div class="cc-stat-num">₦186k</div><div class="cc-stat-lbl">per month</div></div>
+          <div class="cc-stat"><div class="cc-stat-num">₦2,500</div><div class="cc-stat-lbl">sub price</div></div>
+        </div>
+        <div class="cc-quote">Stackr was the first tool that let me collect from my Lagos readers without them needing a foreign card. My revenue tripled in 60 days and I finally understand exactly where every naira comes from.</div>
+        <div class="cc-niche">Lagos, Nigeria · Since January 2024</div>
+      </div>
+      <div class="creator-card reveal">
+        <div class="cc-header">
+          <div class="cc-avatar cc-av-2">KO</div>
+          <div>
+            <div class="cc-name">Kofi Osei-Bonsu</div>
+            <div class="cc-nl">The Accra Dispatch · Tech & Culture</div>
+          </div>
+        </div>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="cc-stat-num">1,820</div><div class="cc-stat-lbl">subscribers</div></div>
+          <div class="cc-stat"><div class="cc-stat-num">GHS 8,400</div><div class="cc-stat-lbl">per month</div></div>
+          <div class="cc-stat"><div class="cc-stat-num">GHS 25</div><div class="cc-stat-lbl">sub price</div></div>
+        </div>
+        <div class="cc-quote">I spent six months trying to make Substack work in Ghana. Stackr took six minutes to set up and my first payout hit my GTBank account the next morning. That was eight months ago. I haven't looked back.</div>
+        <div class="cc-niche">Accra, Ghana · Since March 2024</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-sec" id="pricing">
+  <div class="pricing-inner">
+    <div class="slbl reveal">Pricing</div>
+    <h2 class="sec-head reveal" style="font-size:clamp(2rem,4vw,3.5rem);font-weight:400;letter-spacing:-1.5px;line-height:1.1;color:var(--ink);margin-bottom:.75rem">Simple pricing. <em>We only win when you do.</em></h2>
+    <p style="color:var(--muted);font-size:1.05rem;max-width:48ch;margin:0 auto;line-height:1.7" class="reveal">No monthly fees until you're earning. We take a small cut of your subscription revenue — that's it. No hidden charges.</p>
+    <div class="pricing-cards">
+      <div class="pcard reveal">
+        <div class="ptag">Free</div>
+        <div class="pbig">₦0 <span>/ month</span></div>
+        <div class="pfee">We take 8% of subscription revenue</div>
+        <div class="pdesc">Start writing, build your audience, and collect your first subscribers — completely free. Pay only when you earn.</div>
+        <ul class="plist">
+          <li>Unlimited free + paid issues</li>
+          <li>Up to 500 subscribers</li>
+          <li>Built-in email delivery</li>
+          <li>Local payment collection</li>
+          <li>Basic analytics</li>
+          <li>Same-day payouts</li>
+        </ul>
+        <a href="#" class="pcard-btn pb-outline">Start writing free →</a>
+      </div>
+      <div class="pcard feat reveal">
+        <div class="ptag">Pro</div>
+        <div class="pbig">$12 <span>/ month</span></div>
+        <div class="pfee">We take 5% of subscription revenue</div>
+        <div class="pdesc">For writers serious about turning their newsletter into a sustainable income. Lower fees, unlimited growth.</div>
+        <ul class="plist">
+          <li>Everything in Free</li>
+          <li>Unlimited subscribers</li>
+          <li>Referral & affiliate program</li>
+          <li>Advanced analytics + exports</li>
+          <li>Custom domain support</li>
+          <li>Priority support (4h response)</li>
+        </ul>
+        <a href="#" class="pcard-btn pb-solid">Get Pro →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec" id="cta">
+  <div class="cta-blob"></div>
+  <div class="cta-inner">
+    <div class="cta-eyebrow"><span class="eyebrow-line"></span>Start today<span class="eyebrow-line"></span></div>
+    <h2 class="reveal">Your readers are ready to pay you.<br><em>Are you ready to let them?</em></h2>
+    <p class="cta-sub reveal">Join 2,400 African writers already earning on Stackr. Set up in 5 minutes. First payout same day you earn it.</p>
+    <a href="#" class="btn-ink reveal" style="font-size:1.1rem;padding:1rem 2.5rem">Start your newsletter — it's free →</a>
+    <div class="cta-note reveal">No credit card required · Free plan forever · Pro from $12/month</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="flogo">Stackr<span style="color:var(--amber)">.</span></div>
+        <p>Africa's home for paid newsletters. Built for writers who deserve to get paid by their own readers.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#">How it works</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Examples</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Writers</h4>
+          <ul>
+            <li><a href="#">Creator stories</a></li>
+            <li><a href="#">Resources</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Stackr Technologies Ltd. · Lagos, Nigeria</span>
+      <span>Built for African writers, by Africans.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// HERO entrance
+const heroTl = gsap.timeline({delay:.3});
+heroTl
+  .from('#heyebrow', {opacity:0, x:-16, duration:.5, ease:'power2.out'})
+  .from('#hh1', {opacity:0, y:36, duration:.85, ease:'power3.out'}, '-=.2')
+  .from('#hsub', {opacity:0, y:20, duration:.6, ease:'power2.out'}, '-=.45')
+  .from('#hcta', {opacity:0, y:16, duration:.5, ease:'power2.out'}, '-=.35')
+  .from('#hproof', {opacity:0, y:12, duration:.4, ease:'power2.out'}, '-=.25')
+  .from('#hmock', {opacity:0, y:30, duration:.8, ease:'power2.out'}, '-=.5');
+
+// Scroll reveals
+gsap.utils.toArray('.reveal').forEach((el, i) => {
+  gsap.fromTo(el, {opacity:0, y:24}, {
+    opacity:1, y:0, duration:.65, ease:'power2.out',
+    delay: (i % 3) * 0.08,
+    scrollTrigger: {trigger:el, start:'top 87%', toggleActions:'play none none none'}
+  });
+});
+
+// Feature grid stagger
+gsap.utils.toArray('.feat-item').forEach((el, i) => {
+  gsap.fromTo(el, {opacity:0, y:20}, {
+    opacity:1, y:0, duration:.5, ease:'power2.out', delay: i * 0.06,
+    scrollTrigger: {trigger:'.feat-grid', start:'top 85%', once:true}
+  });
+});
+
+// Stats counters
+document.querySelectorAll('.sn[data-target]').forEach(el => {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const prefix = el.dataset.prefix || '';
+  const obj = {val:0};
+  gsap.to(obj, {
+    val:target, duration:1.8, ease:'power2.out',
+    onUpdate: () => {
+      const v = target > 100 ? Math.round(obj.val) : obj.val.toFixed(0);
+      el.textContent = prefix + v + suffix;
+    },
+    scrollTrigger:{trigger:el, start:'top 88%', once:true}
+  });
+});
+
+// Newsletter mock subtle float
+gsap.to('#hmock', {y:-8, duration:3, repeat:-1, yoyo:true, ease:'sine.inOut'});
+
+// Nav shadow on scroll
+ScrollTrigger.create({
+  start:80,
+  onEnter: () => document.querySelector('nav').style.boxShadow = '0 2px 20px rgba(15,14,12,0.08)',
+  onLeaveBack: () => document.querySelector('nav').style.boxShadow = 'none'
+});
+</script>
+</body>
+</html>

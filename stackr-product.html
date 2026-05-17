@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackr — Product</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0F0E0C;--ink-mid:#3B3731;--cream:#FAFAF5;--cream-mid:#F0EDE4;
+  --cream-deep:#E8E3D9;--white:#FEFEF9;--amber:#E8952A;--amber-h:#D4821A;
+  --amber-l:#FEF3C7;--amber-b:#FCD34D;--muted:#6B6459;--dim:#9A9289;
+  --border:#E2DDD3;--r:10px;--rl:20px;
+  /* App UI */
+  --app-bg:#141008;--app-s1:#1A1208;--app-s2:#221810;--app-s3:#2C1E12;
+  --app-br:rgba(255,255,255,.06);--app-br2:rgba(255,255,255,.04);
+  --app-t:rgba(245,239,232,.9);--app-tm:rgba(245,239,232,.45);
+  --app-td:rgba(245,239,232,.18);--app-amber:#E8952A;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Fraunces',serif}
+a{color:inherit;text-decoration:none}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.4}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(250,250,245,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nlogo{font-family:'Fraunces',serif;font-weight:700;font-size:1.5rem;letter-spacing:-.5px;color:var(--ink)}
+.nlogo span{color:var(--amber)}
+.nlinks{display:flex;gap:2rem;list-style:none}
+.nlinks a{font-size:.875rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nlinks a:hover{color:var(--ink)}
+.nlinks a.active{color:var(--ink);border-bottom:2px solid var(--amber);padding-bottom:2px}
+.ncta{background:var(--ink);color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:.9rem;padding:.6rem 1.5rem;border-radius:100px;transition:background .2s,transform .2s}
+.ncta:hover{background:var(--ink-mid);transform:translateY(-1px)}
+.reveal{opacity:0;transform:translateY(24px)}
+.btn-ink{background:var(--ink);color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:1rem;padding:.9rem 2rem;border-radius:100px;border:none;cursor:pointer;display:inline-block;transition:background .2s,transform .2s}
+.btn-ink:hover{background:var(--ink-mid);transform:translateY(-2px)}
+
+/* PAGE HERO */
+.page-hero{background:var(--cream);padding:10rem 3rem 0;position:relative;overflow:hidden}
+.ph-blob{position:absolute;top:20%;right:-5%;width:500px;height:400px;background:radial-gradient(ellipse,rgba(232,149,42,.07) 0%,transparent 70%);pointer-events:none}
+.ph-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.ph-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1.25rem;display:flex;align-items:center;gap:.6rem}
+.eline{width:24px;height:1px;background:var(--amber)}
+.page-hero h1{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:400;letter-spacing:-2px;line-height:1.08;color:var(--ink);margin-bottom:1.25rem;max-width:22ch}
+.page-hero h1 em{font-style:italic;color:var(--amber)}
+.page-hero p{font-size:1.05rem;color:var(--muted);max-width:48ch;line-height:1.75;margin-bottom:3rem}
+
+/* DASHBOARD PEEK */
+.dashboard-peek{margin-top:3rem;position:relative}
+.dashboard-peek::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--cream));pointer-events:none;z-index:2}
+
+/* APP WINDOW */
+.app-window{background:var(--app-bg);border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.2);border:1px solid var(--app-br);border-bottom:none}
+.app-chrome{background:var(--app-s1);border-bottom:1px solid var(--app-br);padding:.55rem 1rem;display:flex;align-items:center;gap:.4rem}
+.cdot{width:9px;height:9px;border-radius:50%}.cdr{background:#FF5F56}.cdy{background:#FFBD2E}.cdg{background:#27C93F}
+.chrome-title{flex:1;text-align:center;font-size:.68rem;color:var(--app-td)}
+
+/* DASHBOARD LAYOUT */
+.dash-shell{display:flex;height:420px}
+.dash-sidebar{width:210px;background:var(--app-s1);border-right:1px solid var(--app-br);padding:1rem 0;display:flex;flex-direction:column;flex-shrink:0}
+.dsb-logo{font-family:'Fraunces',serif;font-weight:700;font-size:1rem;color:var(--app-t);padding:.5rem 1.25rem 1rem;border-bottom:1px solid var(--app-br);margin-bottom:.75rem}
+.dsb-logo span{color:var(--app-amber)}
+.dsb-nl{padding:.4rem 1.25rem;margin-bottom:.5rem}
+.dsb-nl-name{font-size:.72rem;color:var(--app-td);font-weight:500}
+.dsb-nl-stat{font-size:.65rem;color:rgba(255,255,255,.15)}
+.dsb-nav{flex:1;padding:0 .5rem}
+.dsb-item{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:6px;font-size:.78rem;color:var(--app-tm);cursor:pointer;margin-bottom:.1rem;transition:all .15s}
+.dsb-item:hover{background:var(--app-s3);color:var(--app-t)}
+.dsb-item.active{background:rgba(232,149,42,.12);color:var(--app-amber)}
+.dsb-item-icon{font-size:.85rem;opacity:.7;flex-shrink:0}
+.dash-main{flex:1;padding:1.5rem;overflow:hidden}
+.dm-greeting{font-size:.85rem;color:var(--app-tm);margin-bottom:1.25rem}
+.dm-greeting strong{color:var(--app-t);font-size:1rem;display:block;font-family:'Fraunces',serif;margin-bottom:.1rem}
+.dm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
+.dm-stat{background:var(--app-s2);border:1px solid var(--app-br);border-radius:8px;padding:.9rem}
+.dm-stat-val{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600;color:var(--app-t);letter-spacing:-.5px;line-height:1}
+.dm-stat-lbl{font-size:.62rem;color:var(--app-td);margin-top:.25rem}
+.dm-stat-change{font-size:.65rem;color:#22C55E;margin-top:.15rem}
+.dm-chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.dm-chart-title{font-size:.72rem;color:var(--app-tm);font-weight:500}
+.dm-chart-period{font-size:.62rem;color:var(--app-td);background:var(--app-s2);padding:.2rem .5rem;border-radius:4px}
+.chart-bars{display:flex;align-items:flex-end;gap:5px;height:70px;margin-bottom:1.25rem}
+.cbar{flex:1;background:rgba(232,149,42,.15);border-radius:3px 3px 0 0;transition:height 1.2s ease;height:0}
+.cbar.amber{background:var(--app-amber)}
+.cbar-label{font-size:.55rem;color:var(--app-td);text-align:center;margin-top:.25rem}
+.dm-issues-head{font-size:.68rem;color:var(--app-td);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:1px}
+.dm-issue-row{display:flex;align-items:center;gap:.75rem;padding:.45rem .6rem;border-radius:6px;background:var(--app-s2);margin-bottom:.35rem}
+.dm-issue-dot{width:6px;height:6px;border-radius:50%;background:var(--app-amber);flex-shrink:0}
+.dm-issue-title{flex:1;font-size:.72rem;color:var(--app-tm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-issue-stat{font-size:.62rem;color:var(--app-td)}
+
+/* FEATURE SECTIONS */
+.feat-sec{border-bottom:1px solid var(--border);padding:7rem 3rem}
+.feat-sec.bw{background:var(--white)}
+.feat-sec.bc{background:var(--cream)}
+.feat-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.feat-inner.flip .feat-vis{order:-1}
+.slbl{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1rem}
+.feat-txt h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;letter-spacing:-1px;line-height:1.1;color:var(--ink);margin-bottom:1rem}
+.feat-txt h2 em{font-style:italic;color:var(--amber)}
+.feat-txt p{font-size:.975rem;color:var(--muted);line-height:1.75;margin-bottom:1.5rem}
+.flist{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.flist li{display:flex;align-items:flex-start;gap:.6rem;font-size:.875rem;color:var(--muted)}
+.flist li::before{content:'→';color:var(--amber);flex-shrink:0;margin-top:.1rem}
+
+/* EDITOR MOCKUP */
+.editor-window{background:var(--app-bg);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.2);border:1px solid var(--app-br)}
+.editor-topbar{background:var(--app-s1);border-bottom:1px solid var(--app-br);padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between}
+.editor-back{font-size:.72rem;color:var(--app-td);display:flex;align-items:center;gap:.35rem}
+.editor-actions{display:flex;gap:.5rem}
+.editor-btn-sm{font-size:.65rem;padding:.3rem .7rem;border-radius:4px;border:1px solid var(--app-br);color:var(--app-td);cursor:pointer}
+.editor-btn-pub{background:var(--app-amber);color:#fff;border-color:var(--app-amber);font-weight:600}
+.editor-toolbar{display:flex;align-items:center;gap:2px;padding:.5rem 1rem;border-bottom:1px solid var(--app-br);background:var(--app-s1)}
+.etool{font-size:.68rem;color:var(--app-td);padding:.3rem .45rem;border-radius:3px;cursor:pointer;font-weight:600}
+.etool:hover{background:var(--app-s3);color:var(--app-tm)}
+.etool-div{width:1px;height:14px;background:var(--app-br);margin:0 4px}
+.editor-badge{margin-left:auto;font-size:.62rem;color:var(--app-amber);background:rgba(232,149,42,.1);padding:.2rem .6rem;border-radius:4px}
+.editor-body{padding:1.75rem}
+.editor-title{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;color:var(--app-t);line-height:1.3;margin-bottom:1.25rem;border-bottom:1px solid var(--app-br);padding-bottom:1.25rem}
+.editor-text{font-size:.82rem;color:var(--app-tm);line-height:1.8}
+.editor-cursor{display:inline-block;width:1.5px;height:.9em;background:var(--app-amber);vertical-align:text-bottom;animation:cursor-blink .9s infinite}
+@keyframes cursor-blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* SUBSCRIBER TABLE */
+.subs-window{background:var(--app-bg);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid var(--app-br)}
+.subs-header{padding:1rem 1.25rem;border-bottom:1px solid var(--app-br);display:flex;align-items:center;gap:.75rem;background:var(--app-s1)}
+.subs-title{font-size:.85rem;font-weight:600;color:var(--app-t);flex:1}
+.subs-search{background:var(--app-s2);border:1px solid var(--app-br);border-radius:5px;padding:.3rem .6rem;font-size:.68rem;color:var(--app-td);width:140px}
+.subs-filter{background:var(--app-s2);border:1px solid var(--app-br);border-radius:5px;padding:.3rem .6rem;font-size:.65rem;color:var(--app-td)}
+.subs-totals{display:flex;gap:1rem;padding:.6rem 1.25rem;border-bottom:1px solid var(--app-br)}
+.subs-total-item{font-size:.65rem;color:var(--app-td)}
+.subs-total-item strong{color:var(--app-tm)}
+.subs-table-head{display:grid;grid-template-columns:1.5fr 2fr auto auto auto;gap:.5rem;padding:.5rem 1.25rem;border-bottom:1px solid var(--app-br)}
+.sth{font-size:.6rem;color:var(--app-td);text-transform:uppercase;letter-spacing:.5px}
+.subs-row{display:grid;grid-template-columns:1.5fr 2fr auto auto auto;gap:.5rem;padding:.6rem 1.25rem;border-bottom:1px solid var(--app-br2);align-items:center;transition:background .15s}
+.subs-row:hover{background:var(--app-s2)}
+.subs-row:last-child{border-bottom:none}
+.sr-name{font-size:.75rem;color:var(--app-tm);font-weight:500}
+.sr-email{font-size:.72rem;color:var(--app-td)}
+.sr-plan{font-size:.62rem;padding:.15rem .5rem;border-radius:3px}
+.sp-paid{background:rgba(232,149,42,.12);color:var(--app-amber)}
+.sp-free{background:var(--app-s2);color:var(--app-td)}
+.sr-joined{font-size:.65rem;color:var(--app-td)}
+.sr-status{font-size:.62rem;color:#22C55E;background:rgba(34,197,94,.08);padding:.15rem .5rem;border-radius:3px}
+
+/* ANALYTICS MOCKUP */
+.analytics-window{background:var(--app-bg);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid var(--app-br)}
+.analytics-header{background:var(--app-s1);border-bottom:1px solid var(--app-br);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.analytics-title{font-size:.85rem;font-weight:600;color:var(--app-t)}
+.analytics-period{font-size:.65rem;color:var(--app-td);background:var(--app-s2);border:1px solid var(--app-br);padding:.25rem .65rem;border-radius:4px}
+.analytics-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--app-br)}
+.an-stat{padding:.85rem 1rem;border-right:1px solid var(--app-br)}
+.an-stat:last-child{border-right:none}
+.an-val{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--app-t);letter-spacing:-.5px}
+.an-lbl{font-size:.6rem;color:var(--app-td);margin-top:.15rem;text-transform:uppercase;letter-spacing:.5px}
+.an-delta{font-size:.62rem;margin-top:.1rem}
+.delta-up{color:#22C55E}.delta-dn{color:#EF4444}
+.analytics-body{padding:1.25rem}
+.an-chart-title{font-size:.68rem;color:var(--app-td);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.5px}
+.line-chart{position:relative;height:80px;margin-bottom:1.25rem}
+.lc-svg{width:100%;height:100%}
+.an-issues-title{font-size:.68rem;color:var(--app-td);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}
+.an-issue-row{display:flex;align-items:center;gap:.75rem;padding:.4rem 0;border-bottom:1px solid var(--app-br2)}
+.an-issue-row:last-child{border-bottom:none}
+.an-issue-rank{font-size:.65rem;color:var(--app-td);width:14px}
+.an-issue-title{flex:1;font-size:.72rem;color:var(--app-tm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-issue-bar{width:80px;height:4px;background:var(--app-s2);border-radius:2px;overflow:hidden}
+.an-issue-fill{height:100%;background:var(--app-amber);border-radius:2px}
+.an-issue-rate{font-size:.62rem;color:var(--app-amber);width:36px;text-align:right}
+
+/* READER PAGE MOCKUP */
+.reader-wrap{background:var(--app-bg);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid var(--app-br)}
+.reader-nav{background:#1C1208;border-bottom:1px solid var(--app-br);padding:.8rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.reader-brand{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--app-t)}
+.reader-sub-btn{background:var(--app-amber);color:#fff;font-size:.7rem;font-weight:600;padding:.35rem .85rem;border-radius:100px}
+.reader-hero{padding:2rem 1.5rem 1.5rem;border-bottom:1px solid var(--app-br);background:#1A1108}
+.reader-issue-label{font-size:.65rem;color:var(--app-amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:.5rem}
+.reader-headline{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:600;color:var(--app-t);line-height:1.3;margin-bottom:.6rem}
+.reader-meta{font-size:.68rem;color:var(--app-td)}
+.reader-body{padding:1.25rem 1.5rem}
+.reader-para{font-size:.78rem;color:var(--app-tm);line-height:1.8;margin-bottom:.75rem}
+.reader-gate{background:var(--app-s2);border:1px solid var(--app-br);border-radius:8px;padding:1.25rem;text-align:center;margin:.5rem 0}
+.reader-gate-title{font-family:'Fraunces',serif;font-size:.9rem;font-weight:600;color:var(--app-t);margin-bottom:.35rem}
+.reader-gate-sub{font-size:.72rem;color:var(--app-td);margin-bottom:.85rem}
+.reader-gate-btn{background:var(--app-amber);color:#fff;font-size:.75rem;font-weight:600;padding:.45rem 1.1rem;border-radius:100px;display:inline-block}
+
+/* CTA */
+.cta-sec{background:var(--cream);padding:8rem 3rem;text-align:center;border-top:1px solid var(--border);position:relative;overflow:hidden}
+.cta-blob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:350px;background:radial-gradient(ellipse,rgba(232,149,42,.07) 0%,transparent 70%);pointer-events:none}
+.cta-inner{max-width:700px;margin:0 auto;position:relative;z-index:1}
+.cta-inner h2{font-size:clamp(2.2rem,4vw,4rem);font-weight:400;letter-spacing:-2px;line-height:1.06;color:var(--ink);margin-bottom:1.25rem}
+.cta-inner h2 em{font-style:italic;color:var(--amber)}
+.cta-inner p{color:var(--muted);font-size:1.05rem;margin-bottom:2.5rem;line-height:1.75;max-width:44ch;margin-left:auto;margin-right:auto}
+.cta-note{margin-top:1rem;font-size:.78rem;color:var(--dim)}
+footer{background:var(--ink);padding:2.5rem 3rem}
+.fi{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.flogo{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;color:var(--cream)}
+.flogo span{color:var(--amber)}
+.fcopy{font-size:.72rem;color:rgba(255,255,255,.2)}
+.flinks{display:flex;gap:1.5rem;list-style:none}
+.flinks a{font-size:.72rem;color:rgba(255,255,255,.25);transition:color .2s}
+.flinks a:hover{color:rgba(255,255,255,.5)}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}.nlinks{display:none}
+  .page-hero{padding:8rem 1.5rem 0}
+  .feat-inner{grid-template-columns:1fr;gap:2.5rem;padding:4rem 1.5rem}
+  .feat-inner.flip .feat-vis{order:0}
+  .feat-sec{padding:5rem 1.5rem}
+  .cta-sec{padding:5rem 1.5rem}
+  footer{padding:2rem 1.5rem}.fi{flex-direction:column;text-align:center}.flinks{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="stackr.html" class="nlogo">Stackr<span>.</span></a>
+  <ul class="nlinks">
+    <li><a href="stackr.html">Home</a></li>
+    <li><a href="stackr-product.html" class="active">Product</a></li>
+    <li><a href="stackr-pricing.html">Pricing</a></li>
+    <li><a href="stackr-stories.html">Stories</a></li>
+    <li><a href="stackr-about.html">About</a></li>
+  </ul>
+  <a href="stackr.html#cta" class="ncta">Start writing</a>
+</nav>
+
+<!-- HERO + DASHBOARD PEEK -->
+<section class="page-hero">
+  <div class="ph-blob"></div>
+  <div class="ph-inner">
+    <div class="ph-eyebrow" id="pey"><span class="eline"></span>The product</div>
+    <h1 id="ph1">The writing tool <em>African creators deserve.</em></h1>
+    <p id="psub">From draft to paid subscriber in minutes. Built entirely around how African newsletter writers actually work — and how their readers actually pay.</p>
+    <div class="dashboard-peek" id="dashpeek">
+      <div class="app-window">
+        <div class="app-chrome">
+          <span class="cdot cdr"></span><span class="cdot cdy"></span><span class="cdot cdg"></span>
+          <span class="chrome-title">Stackr — The Lagos Letter</span>
+        </div>
+        <div class="dash-shell">
+          <div class="dash-sidebar">
+            <div class="dsb-logo">Stackr<span>.</span></div>
+            <div class="dsb-nl"><div class="dsb-nl-name">The Lagos Letter</div><div class="dsb-nl-stat">2,340 subscribers</div></div>
+            <div class="dsb-nav">
+              <div class="dsb-item active"><span class="dsb-item-icon">▪</span>Dashboard</div>
+              <div class="dsb-item"><span class="dsb-item-icon">▪</span>Issues</div>
+              <div class="dsb-item"><span class="dsb-item-icon">▪</span>Subscribers</div>
+              <div class="dsb-item"><span class="dsb-item-icon">▪</span>Analytics</div>
+              <div class="dsb-item"><span class="dsb-item-icon">▪</span>Payouts</div>
+              <div class="dsb-item"><span class="dsb-item-icon">▪</span>Settings</div>
+            </div>
+          </div>
+          <div class="dash-main">
+            <div class="dm-greeting"><strong>Good morning, Funmi 👋</strong>Here's how The Lagos Letter is doing.</div>
+            <div class="dm-stats">
+              <div class="dm-stat"><div class="dm-stat-val">₦186k</div><div class="dm-stat-lbl">Monthly Revenue</div><div class="dm-stat-change">↑ 12% vs last month</div></div>
+              <div class="dm-stat"><div class="dm-stat-val">2,340</div><div class="dm-stat-lbl">Subscribers</div><div class="dm-stat-change">↑ 84 this month</div></div>
+              <div class="dm-stat"><div class="dm-stat-val">64%</div><div class="dm-stat-lbl">Open Rate</div><div class="dm-stat-change">↑ 3pts vs avg</div></div>
+            </div>
+            <div class="dm-chart-head"><span class="dm-chart-title">Revenue · Last 6 months</span><span class="dm-chart-period">NGN</span></div>
+            <div class="chart-bars" id="dashbars">
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div class="cbar" data-h="38" style="width:100%"></div><div class="cbar-label">Mar</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div class="cbar" data-h="52" style="width:100%"></div><div class="cbar-label">Apr</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div class="cbar" data-h="61" style="width:100%"></div><div class="cbar-label">May</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div class="cbar" data-h="74" style="width:100%"></div><div class="cbar-label">Jun</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div class="cbar" data-h="88" style="width:100%"></div><div class="cbar-label">Jul</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div class="cbar amber" data-h="100" style="width:100%"></div><div class="cbar-label">Aug</div></div>
+            </div>
+            <div class="dm-issues-head">Recent issues</div>
+            <div class="dm-issue-row"><span class="dm-issue-dot"></span><span class="dm-issue-title">Nigeria's startup winter: who survives and why</span><span class="dm-issue-stat">68% open</span></div>
+            <div class="dm-issue-row"><span class="dm-issue-dot"></span><span class="dm-issue-title">The AI bet African founders are making wrong</span><span class="dm-issue-stat">61% open</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE 1: EDITOR -->
+<div class="feat-sec bc" id="editor">
+  <div class="feat-inner" style="max-width:1200px;margin:0 auto">
+    <div class="feat-txt reveal">
+      <div class="slbl">The editor</div>
+      <h2>Write your best work. <em>Distraction free.</em></h2>
+      <p>A clean, focused writing environment built for long-form newsletter writing. Rich text formatting, image embeds, and a scheduling panel — everything you need in one place.</p>
+      <ul class="flist">
+        <li>Rich text editor with all standard formatting</li>
+        <li>Free vs. paid content split — set the paywall exactly where you want it</li>
+        <li>Schedule issues to send at the right time for your audience</li>
+        <li>Preview exactly what your readers will see before sending</li>
+      </ul>
+    </div>
+    <div class="feat-vis reveal">
+      <div class="editor-window">
+        <div class="app-chrome"><span class="cdot cdr"></span><span class="cdot cdy"></span><span class="cdot cdg"></span><span class="chrome-title">New issue · The Lagos Letter</span></div>
+        <div class="editor-topbar">
+          <div class="editor-back">← Issues</div>
+          <div class="editor-actions">
+            <div class="editor-btn-sm">Save draft</div>
+            <div class="editor-btn-sm editor-btn-pub">Publish →</div>
+          </div>
+        </div>
+        <div class="editor-toolbar">
+          <div class="etool">B</div><div class="etool"><em>I</em></div><div class="etool">U</div>
+          <div class="etool-div"></div>
+          <div class="etool">H1</div><div class="etool">H2</div>
+          <div class="etool-div"></div>
+          <div class="etool">"</div><div class="etool">→</div><div class="etool">⎘</div>
+          <div class="editor-badge">Issue #48 · Paid</div>
+        </div>
+        <div class="editor-body">
+          <div class="editor-title">The Africa VC reset: what founders need to know before Q4<span class="editor-cursor"></span></div>
+          <div class="editor-text">The numbers are in. African venture funding dropped 34% in the first half of this year. For founders currently in market, this is the context you're operating in — whether you acknowledge it or not.<br><br>But here's what the headline misses: the correction isn't uniform. Three categories of startups are still closing rounds, and understanding why tells you everything about what investors actually want right now...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE 2: SUBSCRIBERS -->
+<div class="feat-sec bw">
+  <div class="feat-inner flip" style="max-width:1200px;margin:0 auto">
+    <div class="feat-txt reveal">
+      <div class="slbl">Subscriber management</div>
+      <h2>Know your audience <em>like never before.</em></h2>
+      <p>A full subscriber dashboard — filter by free vs. paid, see join dates, track engagement, and manage access. No spreadsheets, no MailChimp exports.</p>
+      <ul class="flist">
+        <li>Full subscriber list with search and filtering</li>
+        <li>Free vs. paid breakdown at a glance</li>
+        <li>Individual subscriber engagement history</li>
+        <li>One-click refunds and cancellation management</li>
+      </ul>
+    </div>
+    <div class="feat-vis reveal">
+      <div class="subs-window">
+        <div class="app-chrome"><span class="cdot cdr"></span><span class="cdot cdy"></span><span class="cdot cdg"></span><span class="chrome-title">Subscribers · The Lagos Letter</span></div>
+        <div class="subs-header">
+          <div class="subs-title">Subscribers</div>
+          <div class="subs-search" style="display:flex;align-items:center;color:rgba(255,255,255,.15);font-size:.65rem">🔍 Search...</div>
+          <div class="subs-filter">All plans ▾</div>
+        </div>
+        <div class="subs-totals">
+          <div class="subs-total-item"><strong>2,340</strong> total</div>
+          <div class="subs-total-item"><strong style="color:var(--app-amber)">1,245</strong> paid</div>
+          <div class="subs-total-item"><strong>1,095</strong> free</div>
+        </div>
+        <div class="subs-table-head">
+          <div class="sth">Name</div><div class="sth">Email</div><div class="sth">Plan</div><div class="sth">Joined</div><div class="sth">Status</div>
+        </div>
+        <div class="subs-row"><div class="sr-name">Taiwo Adeyemi</div><div class="sr-email">taiwo@gmail...</div><div><span class="sr-plan sp-paid">Paid</span></div><div class="sr-joined">Mar 24</div><div><span class="sr-status">Active</span></div></div>
+        <div class="subs-row"><div class="sr-name">Amara Kone</div><div class="sr-email">amara@yahoo...</div><div><span class="sr-plan sp-free">Free</span></div><div class="sr-joined">Apr 24</div><div><span class="sr-status">Active</span></div></div>
+        <div class="subs-row"><div class="sr-name">Chidi Nwosu</div><div class="sr-email">chidi@work...</div><div><span class="sr-plan sp-paid">Paid</span></div><div class="sr-joined">Jan 24</div><div><span class="sr-status">Active</span></div></div>
+        <div class="subs-row"><div class="sr-name">Ngozi Okafor</div><div class="sr-email">ngozi@gmail...</div><div><span class="sr-plan sp-paid">Paid</span></div><div class="sr-joined">Feb 24</div><div><span class="sr-status">Active</span></div></div>
+        <div class="subs-row"><div class="sr-name">Kwame Darko</div><div class="sr-email">kwame@work...</div><div><span class="sr-plan sp-free">Free</span></div><div class="sr-joined">May 24</div><div><span class="sr-status">Active</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE 3: ANALYTICS -->
+<div class="feat-sec bc">
+  <div class="feat-inner" style="max-width:1200px;margin:0 auto">
+    <div class="feat-txt reveal">
+      <div class="slbl">Analytics</div>
+      <h2>Understand what's <em>actually working.</em></h2>
+      <p>Revenue trends, subscriber growth, open rates, top-performing issues. All the data you need to make better decisions about what to write next — and what to charge for it.</p>
+      <ul class="flist">
+        <li>MRR tracking with month-over-month comparison</li>
+        <li>Per-issue open rate and click-through tracking</li>
+        <li>Subscriber growth with free-to-paid conversion rate</li>
+        <li>Payout history exportable for tax purposes</li>
+      </ul>
+    </div>
+    <div class="feat-vis reveal">
+      <div class="analytics-window">
+        <div class="app-chrome"><span class="cdot cdr"></span><span class="cdot cdy"></span><span class="cdot cdg"></span><span class="chrome-title">Analytics · Last 30 days</span></div>
+        <div class="analytics-header"><span class="analytics-title">Analytics</span><span class="analytics-period">Last 30 days ▾</span></div>
+        <div class="analytics-stats">
+          <div class="an-stat"><div class="an-val">₦186k</div><div class="an-lbl">MRR</div><div class="an-delta delta-up">↑ 12%</div></div>
+          <div class="an-stat"><div class="an-val">2,340</div><div class="an-lbl">Subscribers</div><div class="an-delta delta-up">↑ 84</div></div>
+          <div class="an-stat"><div class="an-val">64%</div><div class="an-lbl">Open rate</div><div class="an-delta delta-up">↑ 3pts</div></div>
+          <div class="an-stat"><div class="an-val">4.2%</div><div class="an-lbl">Free→Paid</div><div class="an-delta delta-up">↑ 0.8pts</div></div>
+        </div>
+        <div class="analytics-body">
+          <div class="an-chart-title">Subscriber growth</div>
+          <div class="line-chart">
+            <svg class="lc-svg" viewBox="0 0 400 80" preserveAspectRatio="none">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8952A" stop-opacity=".15"/><stop offset="100%" stop-color="#E8952A" stop-opacity="0"/></linearGradient></defs>
+              <polygon points="0,72 50,65 100,55 150,45 200,38 250,28 300,18 350,10 400,4 400,80 0,80" fill="url(#lg)"/>
+              <polyline id="lcline" points="0,72 50,65 100,55 150,45 200,38 250,28 300,18 350,10 400,4" fill="none" stroke="#E8952A" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="an-issues-title">Top issues this month</div>
+          <div class="an-issue-row"><div class="an-issue-rank">1</div><div class="an-issue-title">Nigeria's startup winter: who survives</div><div class="an-issue-bar"><div class="an-issue-fill" style="width:68%"></div></div><div class="an-issue-rate">68%</div></div>
+          <div class="an-issue-row"><div class="an-issue-rank">2</div><div class="an-issue-title">The AI bet African founders get wrong</div><div class="an-issue-bar"><div class="an-issue-fill" style="width:61%"></div></div><div class="an-issue-rate">61%</div></div>
+          <div class="an-issue-row"><div class="an-issue-rank">3</div><div class="an-issue-title">Why your Lagos audience wants long reads</div><div class="an-issue-bar"><div class="an-issue-fill" style="width:58%"></div></div><div class="an-issue-rate">58%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE 4: READER PAGE -->
+<div class="feat-sec bw">
+  <div class="feat-inner flip" style="max-width:1200px;margin:0 auto">
+    <div class="feat-txt reveal">
+      <div class="slbl">Your reader page</div>
+      <h2>A home your readers <em>will love visiting.</em></h2>
+      <p>Every Stackr newsletter gets a beautifully designed public page — your writing, your brand, your subscription button. No generic Linktree links. A real destination for your audience.</p>
+      <ul class="flist">
+        <li>Custom domain support on Pro — your-newsletter.com</li>
+        <li>Archive of all past issues, searchable</li>
+        <li>Your brand colors and logo — not Stackr's</li>
+        <li>Optimised for conversion — free readers prompted to upgrade</li>
+      </ul>
+    </div>
+    <div class="feat-vis reveal">
+      <div class="reader-wrap">
+        <div class="app-chrome"><span class="cdot cdr"></span><span class="cdot cdy"></span><span class="cdot cdg"></span><span class="chrome-title">thelagoisletter.stackr.co</span></div>
+        <div class="reader-nav"><div class="reader-brand">The Lagos Letter</div><div class="reader-sub-btn">Subscribe ₦2,500/mo</div></div>
+        <div class="reader-hero">
+          <div class="reader-issue-label">Issue #47 · Paid</div>
+          <div class="reader-headline">Nigeria's startup winter: who survives and why the survivors matter</div>
+          <div class="reader-meta">Funmi Adeyemi · August 12, 2025 · 8 min read</div>
+        </div>
+        <div class="reader-body">
+          <div class="reader-para">The correction was inevitable. Between 2020 and 2023, Nigerian startups raised over $3 billion. This year, that number has collapsed. But in the rubble, something interesting is happening...</div>
+          <div class="reader-gate">
+            <div class="reader-gate-title">This is a paid subscriber post</div>
+            <div class="reader-gate-sub">Subscribe to The Lagos Letter for the full piece and every future issue</div>
+            <div class="reader-gate-btn">Subscribe for ₦2,500/month →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="cta-blob"></div>
+  <div class="cta-inner">
+    <h2 class="reveal">Ready to build <em>something real?</em></h2>
+    <p class="reveal">Join 2,400 African writers already earning on Stackr. Set up in 5 minutes. First payout same day.</p>
+    <a href="stackr.html#cta" class="btn-ink reveal" style="font-size:1.1rem;padding:1rem 2.5rem">Start your newsletter — free →</a>
+    <div class="cta-note reveal">No credit card required · Free plan forever</div>
+  </div>
+</div>
+
+<footer>
+  <div class="fi">
+    <div class="flogo">Stackr<span>.</span></div>
+    <div class="fcopy">© 2025 Stackr Technologies Ltd.</div>
+    <ul class="flinks"><li><a href="stackr.html">Home</a></li><li><a href="stackr-pricing.html">Pricing</a></li><li><a href="stackr-stories.html">Stories</a></li><li><a href="stackr-about.html">About</a></li></ul>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero entrance
+gsap.timeline({delay:.3})
+  .from('#pey',{opacity:0,x:-16,duration:.5,ease:'power2.out'})
+  .from('#ph1',{opacity:0,y:32,duration:.85,ease:'power3.out'},'-=.2')
+  .from('#psub',{opacity:0,y:20,duration:.6,ease:'power2.out'},'-=.4')
+  .from('#dashpeek',{opacity:0,y:40,duration:1,ease:'power3.out'},'-=.3');
+
+// Animate dashboard bars on load
+setTimeout(() => {
+  document.querySelectorAll('.cbar').forEach(bar => {
+    const h = bar.dataset.h;
+    gsap.to(bar, {height: h + '%', duration: 1.2, ease: 'power2.out', delay: Math.random() * 0.3});
+  });
+}, 600);
+
+// Scroll reveals
+gsap.utils.toArray('.reveal').forEach((el, i) => {
+  gsap.fromTo(el, {opacity:0, y:24}, {
+    opacity:1, y:0, duration:.65, ease:'power2.out',
+    delay: (i % 3) * 0.08,
+    scrollTrigger: {trigger:el, start:'top 87%', toggleActions:'play none none none'}
+  });
+});
+
+// Animate line chart stroke on scroll
+ScrollTrigger.create({
+  trigger: '.line-chart',
+  start: 'top 80%',
+  once: true,
+  onEnter: () => {
+    const line = document.getElementById('lcline');
+    const len = line.getTotalLength();
+    gsap.fromTo(line, {strokeDasharray: len, strokeDashoffset: len}, {strokeDashoffset: 0, duration: 1.8, ease: 'power2.out'});
+  }
+});
+
+ScrollTrigger.create({start:80,
+  onEnter:()=>document.querySelector('nav').style.boxShadow='0 2px 20px rgba(15,14,12,0.08)',
+  onLeaveBack:()=>document.querySelector('nav').style.boxShadow='none'
+});
+</script>
+</body>
+</html>

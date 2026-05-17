@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackr — Pricing</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0F0E0C;--ink-mid:#3B3731;--cream:#FAFAF5;--cream-mid:#F0EDE4;--cream-deep:#E8E3D9;--white:#FEFEF9;--amber:#E8952A;--amber-h:#D4821A;--amber-l:#FEF3C7;--amber-b:#FCD34D;--muted:#6B6459;--dim:#9A9289;--border:#E2DDD3;--r:10px;--rl:20px}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Fraunces',serif}
+a{color:inherit;text-decoration:none}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.4}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(250,250,245,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nlogo{font-family:'Fraunces',serif;font-weight:700;font-size:1.5rem;letter-spacing:-.5px;color:var(--ink)}
+.nlogo span{color:var(--amber)}
+.nlinks{display:flex;gap:2rem;list-style:none}
+.nlinks a{font-size:.875rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nlinks a:hover{color:var(--ink)}
+.nlinks a.active{color:var(--ink);border-bottom:2px solid var(--amber);padding-bottom:2px}
+.ncta{background:var(--ink);color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:.9rem;padding:.6rem 1.5rem;border-radius:100px;transition:background .2s,transform .2s}
+.ncta:hover{background:var(--ink-mid);transform:translateY(-1px)}
+.reveal{opacity:0;transform:translateY(24px)}
+.btn-ink{background:var(--ink);color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:1rem;padding:.9rem 2rem;border-radius:100px;border:none;cursor:pointer;display:inline-block;transition:background .2s,transform .2s}
+.btn-ink:hover{background:var(--ink-mid);transform:translateY(-2px)}
+footer{background:var(--ink);padding:2.5rem 3rem}
+.fi{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.flogo{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;color:var(--cream)}
+.flogo span{color:var(--amber)}
+.fcopy{font-size:.72rem;color:rgba(255,255,255,.2)}
+.flinks{display:flex;gap:1.5rem;list-style:none}
+.flinks a{font-size:.72rem;color:rgba(255,255,255,.25);transition:color .2s}
+.flinks a:hover{color:rgba(255,255,255,.5)}
+
+/* HERO */
+.page-hero{background:var(--cream);padding:10rem 3rem 6rem;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.ph-blob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:350px;background:radial-gradient(ellipse,rgba(232,149,42,.07) 0%,transparent 70%);pointer-events:none}
+.ph-inner{max-width:700px;margin:0 auto;position:relative;z-index:1}
+.ph-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1.25rem;display:flex;align-items:center;justify-content:center;gap:.6rem}
+.eline{width:24px;height:1px;background:var(--amber)}
+.page-hero h1{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:400;letter-spacing:-2px;line-height:1.08;color:var(--ink);margin-bottom:1.25rem}
+.page-hero h1 em{font-style:italic;color:var(--amber)}
+.page-hero p{color:var(--muted);font-size:1.05rem;max-width:46ch;margin:0 auto;line-height:1.75}
+
+/* PRICING CARDS */
+.pricing-section{background:var(--cream);padding:6rem 3rem;border-bottom:1px solid var(--border)}
+.pricing-inner{max-width:900px;margin:0 auto}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+.pcard{background:var(--white);border:1.5px solid var(--border);border-radius:var(--rl);padding:2.25rem;transition:transform .2s}
+.pcard:hover{transform:translateY(-4px)}
+.pcard.feat{background:var(--ink);border-color:var(--ink)}
+.ptag{font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.feat .ptag{color:rgba(255,255,255,.3)}
+.pbig{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:400;letter-spacing:-2.5px;color:var(--ink);line-height:1}
+.feat .pbig{color:var(--cream)}
+.pbig span{font-size:.9rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.pfee{font-size:.85rem;color:var(--amber);margin:.5rem 0 1rem;font-weight:500}
+.feat .pfee{color:var(--amber-b)}
+.pdesc{font-size:.875rem;color:var(--muted);line-height:1.6;padding-bottom:1.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.feat .pdesc{color:rgba(255,255,255,.3);border-color:rgba(255,255,255,.08)}
+.plist{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.plist li{display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--muted)}
+.feat .plist li{color:rgba(255,255,255,.4)}
+.plist li::before{content:'→';color:var(--amber);flex-shrink:0}
+.pcta{display:block;text-align:center;margin-top:1.75rem;padding:.85rem;border-radius:100px;font-family:'Fraunces',serif;font-weight:700;font-size:.95rem;transition:all .2s}
+.pcta-out{border:1.5px solid var(--ink);color:var(--ink)}
+.pcta-out:hover{background:var(--ink);color:var(--cream)}
+.pcta-solid{background:var(--amber);color:var(--white);border:1.5px solid var(--amber)}
+.pcta-solid:hover{background:var(--amber-h)}
+
+/* COMPARISON TABLE */
+.comparison-section{background:var(--white);border-bottom:1px solid var(--border);padding:6rem 3rem}
+.comparison-inner{max-width:900px;margin:0 auto}
+.slbl{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1rem}
+.sh2{font-size:clamp(2rem,4vw,3rem);font-weight:400;letter-spacing:-1.5px;color:var(--ink);margin-bottom:.75rem}
+.sh2 em{font-style:italic;color:var(--amber)}
+.sp{color:var(--muted);font-size:1.05rem;max-width:48ch;line-height:1.7;margin-bottom:3rem}
+.comp-table{width:100%;border-collapse:collapse;font-size:.875rem}
+.comp-table th{font-size:.68rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:.75rem 1rem;text-align:left;border-bottom:2px solid var(--border)}
+.comp-table th:not(:first-child){text-align:center}
+.comp-table th.th-feat{background:var(--ink);color:var(--cream);border-radius:6px 6px 0 0;font-family:'Fraunces',serif;letter-spacing:0;text-transform:none;font-size:.85rem}
+.comp-table td{padding:.8rem 1rem;color:var(--muted);border-bottom:1px solid var(--border)}
+.comp-table td:not(:first-child){text-align:center;font-weight:500}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table tr:hover td{background:var(--cream)}
+.td-lbl{color:var(--ink);font-weight:500}
+.td-yes{color:var(--amber);font-size:1rem}
+.td-no{color:var(--border)}
+.td-val{color:var(--ink)}
+.section-divider td{background:var(--cream-mid);font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--dim);padding:.45rem 1rem;border-bottom:1px solid var(--border)}
+
+/* CALCULATOR */
+.calc-section{background:var(--cream-mid);border-bottom:1px solid var(--border);padding:7rem 3rem}
+.calc-inner{max-width:900px;margin:0 auto}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;align-items:start}
+.calc-controls{display:flex;flex-direction:column;gap:2rem}
+.calc-label{font-size:.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.calc-label span{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;color:var(--ink);letter-spacing:-.5px;text-transform:none}
+.calc-slider{width:100%;appearance:none;height:4px;background:var(--border);border-radius:2px;outline:none;cursor:pointer}
+.calc-slider::-webkit-slider-thumb{appearance:none;width:20px;height:20px;background:var(--ink);border-radius:50%;cursor:pointer;box-shadow:0 2px 8px rgba(15,14,12,.2)}
+.calc-slider::-moz-range-thumb{width:20px;height:20px;background:var(--ink);border-radius:50%;cursor:pointer;border:none}
+.calc-plan-toggle{display:flex;background:var(--white);border:1px solid var(--border);border-radius:100px;padding:.3rem;gap:.25rem}
+.calc-plan-opt{flex:1;text-align:center;font-size:.82rem;font-weight:500;padding:.5rem 1rem;border-radius:100px;cursor:pointer;transition:all .2s;color:var(--muted)}
+.calc-plan-opt.active{background:var(--ink);color:var(--cream)}
+
+/* RESULTS */
+.calc-results{background:var(--white);border:1.5px solid var(--border);border-radius:var(--rl);padding:2rem;position:sticky;top:7rem}
+.cr-title{font-family:'Fraunces',serif;font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.cr-row{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--border)}
+.cr-row:last-of-type{border-bottom:none;margin-top:.5rem;padding-top:1rem}
+.cr-lbl{font-size:.82rem;color:var(--muted)}
+.cr-val{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;color:var(--ink);letter-spacing:-.5px}
+.cr-val.amber{color:var(--amber)}
+.cr-val.big{font-size:1.75rem;letter-spacing:-1px;color:var(--ink)}
+.cr-fee{font-size:.72rem;color:var(--dim);margin-top:.2rem;text-align:right}
+.cr-annual{background:var(--amber-l);border:1px solid var(--amber-b);border-radius:var(--r);padding:1rem;margin-top:1.25rem;text-align:center}
+.cr-annual-lbl{font-size:.72rem;color:var(--muted);margin-bottom:.25rem}
+.cr-annual-val{font-family:'Fraunces',serif;font-size:2rem;font-weight:600;color:var(--ink);letter-spacing:-1px}
+
+/* FAQ */
+.faq-section{background:var(--white);border-bottom:1px solid var(--border);padding:6rem 3rem}
+.faq-inner{max-width:780px;margin:0 auto}
+.faq-list{margin-top:3rem}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;cursor:pointer;gap:1rem}
+.faq-q-text{font-family:'Fraunces',serif;font-weight:500;font-size:1.05rem;color:var(--ink);line-height:1.3}
+.faq-icon{width:28px;height:28px;background:var(--cream);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);font-size:.85rem;transition:transform .3s,background .2s}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--amber);color:#fff;border-color:var(--amber)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a-inner{padding:0 0 1.25rem;font-size:.925rem;color:var(--muted);line-height:1.75}
+.faq-item.open .faq-a{max-height:220px}
+
+/* CTA */
+.cta-sec{background:var(--ink);padding:7rem 3rem;text-align:center}
+.cta-inner{max-width:660px;margin:0 auto}
+.cta-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1.25rem;display:flex;align-items:center;justify-content:center;gap:.6rem}
+.cta-sec h2{font-size:clamp(2.2rem,4vw,3.75rem);font-weight:400;letter-spacing:-2px;line-height:1.06;color:var(--cream);margin-bottom:1.25rem}
+.cta-sec h2 em{font-style:italic;color:var(--amber-b)}
+.cta-sec p{color:rgba(255,255,255,.3);font-size:1rem;margin-bottom:2.5rem;line-height:1.75}
+.btn-amber{background:var(--amber);color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;padding:1rem 2.25rem;border-radius:100px;border:none;cursor:pointer;display:inline-block;transition:background .2s,transform .2s}
+.btn-amber:hover{background:var(--amber-h);transform:translateY(-2px)}
+.cta-note{margin-top:1rem;font-size:.78rem;color:rgba(255,255,255,.2)}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}.nlinks{display:none}
+  .page-hero{padding:8rem 1.5rem 5rem}
+  .pricing-section,.comparison-section,.calc-section,.faq-section,.cta-sec{padding:5rem 1.5rem}
+  .pricing-grid,.calc-grid{grid-template-columns:1fr}
+  .calc-results{position:static}
+  footer{padding:2rem 1.5rem}.fi{flex-direction:column;text-align:center}.flinks{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="stackr.html" class="nlogo">Stackr<span>.</span></a>
+  <ul class="nlinks">
+    <li><a href="stackr.html">Home</a></li>
+    <li><a href="stackr-product.html">Product</a></li>
+    <li><a href="stackr-pricing.html" class="active">Pricing</a></li>
+    <li><a href="stackr-stories.html">Stories</a></li>
+    <li><a href="stackr-about.html">About</a></li>
+  </ul>
+  <a href="stackr.html#cta" class="ncta">Start writing</a>
+</nav>
+
+<section class="page-hero">
+  <div class="ph-blob"></div>
+  <div class="ph-inner">
+    <div class="ph-eyebrow"><span class="eline"></span>Pricing<span class="eline"></span></div>
+    <h1>We only win <em>when you do.</em></h1>
+    <p>No monthly subscription until you're earning. We take a small percentage of your revenue — so our incentives are perfectly aligned with yours.</p>
+  </div>
+</section>
+
+<!-- PLANS -->
+<div class="pricing-section">
+  <div class="pricing-inner">
+    <div class="pricing-grid">
+      <div class="pcard reveal">
+        <div class="ptag">Free</div>
+        <div class="pbig">₦0 <span>/ month</span></div>
+        <div class="pfee">Stackr takes 8% of subscription revenue</div>
+        <div class="pdesc">Start writing, build your audience, and earn your first subscriptions — completely free. Only pay Stackr when you earn.</div>
+        <ul class="plist">
+          <li>Unlimited free + paid issues</li>
+          <li>Up to 500 subscribers</li>
+          <li>Built-in email delivery</li>
+          <li>Local payment collection (Naira, Cedis, USD)</li>
+          <li>Basic analytics dashboard</li>
+          <li>Same-day bank payouts</li>
+          <li>Reader page at yourname.stackr.co</li>
+        </ul>
+        <a href="stackr.html#cta" class="pcta pcta-out">Start writing free →</a>
+      </div>
+      <div class="pcard feat reveal">
+        <div class="ptag">Pro</div>
+        <div class="pbig">$12 <span>/ month</span></div>
+        <div class="pfee">Stackr takes 5% of subscription revenue</div>
+        <div class="pdesc">For writers turning their newsletter into a real income. Lower fee, unlimited scale, and everything you need to grow.</div>
+        <ul class="plist">
+          <li>Everything in Free</li>
+          <li>Unlimited subscribers</li>
+          <li>Custom domain (your-newsletter.com)</li>
+          <li>Referral and affiliate program</li>
+          <li>Advanced analytics and exports</li>
+          <li>Subscriber segmentation</li>
+          <li>Priority support — 4 hour response</li>
+        </ul>
+        <a href="stackr.html#cta" class="pcta pcta-solid">Get Pro →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="comparison-section">
+  <div class="comparison-inner">
+    <div class="slbl reveal">Everything side by side</div>
+    <h2 class="sh2 reveal">Full feature <em>comparison.</em></h2>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th style="width:45%">Feature</th>
+          <th>Free</th>
+          <th class="th-feat">Pro</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="section-divider"><td colspan="3">Pricing</td></tr>
+        <tr><td class="td-lbl">Monthly fee</td><td class="td-val">₦0</td><td class="td-val">$12</td></tr>
+        <tr><td class="td-lbl">Revenue share</td><td class="td-val">8%</td><td class="td-val">5%</td></tr>
+        <tr class="section-divider"><td colspan="3">Publishing</td></tr>
+        <tr><td class="td-lbl">Unlimited issues</td><td class="td-yes">✓</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">Free + paid content tiers</td><td class="td-yes">✓</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">Scheduling</td><td class="td-yes">✓</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">Email delivery</td><td class="td-yes">✓</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">Issue archive</td><td class="td-yes">✓</td><td class="td-yes">✓</td></tr>
+        <tr class="section-divider"><td colspan="3">Subscribers & payments</td></tr>
+        <tr><td class="td-lbl">Subscriber limit</td><td class="td-val">500</td><td class="td-val">Unlimited</td></tr>
+        <tr><td class="td-lbl">Naira subscriptions</td><td class="td-yes">✓</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">Cedis subscriptions</td><td class="td-yes">✓</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">USD subscriptions</td><td class="td-yes">✓</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">Same-day bank payouts</td><td class="td-yes">✓</td><td class="td-yes">✓</td></tr>
+        <tr class="section-divider"><td colspan="3">Growth tools</td></tr>
+        <tr><td class="td-lbl">Referral program</td><td class="td-no">—</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">Subscriber segmentation</td><td class="td-no">—</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">Custom domain</td><td class="td-no">—</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">Analytics export</td><td class="td-no">—</td><td class="td-yes">✓</td></tr>
+        <tr class="section-divider"><td colspan="3">Support</td></tr>
+        <tr><td class="td-lbl">Email support</td><td class="td-yes">✓</td><td class="td-yes">✓</td></tr>
+        <tr><td class="td-lbl">Response time</td><td class="td-val">48 hours</td><td class="td-val">4 hours</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- REVENUE CALCULATOR -->
+<div class="calc-section">
+  <div class="calc-inner">
+    <div class="slbl reveal">Revenue calculator</div>
+    <h2 class="sh2 reveal">See exactly what <em>you'll earn.</em></h2>
+    <p class="sp reveal">Move the sliders to match your goals. The numbers update in real time so you can see exactly how much Stackr takes — and how much lands in your pocket.</p>
+    <div class="calc-grid">
+      <div class="calc-controls">
+        <div class="reveal">
+          <div class="calc-label">Paid subscribers <span id="sub-display">500</span></div>
+          <input type="range" class="calc-slider" id="calc-subs" min="10" max="5000" step="10" value="500" oninput="calculate()">
+        </div>
+        <div class="reveal">
+          <div class="calc-label">Monthly price <span id="price-display">₦2,500</span></div>
+          <input type="range" class="calc-slider" id="calc-price" min="500" max="10000" step="100" value="2500" oninput="calculate()">
+        </div>
+        <div class="reveal">
+          <div class="calc-label" style="margin-bottom:.75rem">Your plan</div>
+          <div class="calc-plan-toggle">
+            <div class="calc-plan-opt active" id="plan-free" onclick="setPlan('free')">Free (8% fee)</div>
+            <div class="calc-plan-opt" id="plan-pro" onclick="setPlan('pro')">Pro (5% fee)</div>
+          </div>
+        </div>
+        <div class="reveal" style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem">
+          <div style="font-size:.78rem;color:var(--muted);line-height:1.65">
+            <strong style="color:var(--ink);display:block;margin-bottom:.35rem">How the math works</strong>
+            Stackr charges a percentage of each subscription collected. If a reader subscribes at ₦2,500/month, we take our percentage and send the rest to your bank — same day.
+          </div>
+        </div>
+      </div>
+      <div class="calc-results reveal">
+        <div class="cr-title">Your monthly earnings</div>
+        <div class="cr-row">
+          <div class="cr-lbl">Gross revenue</div>
+          <div class="cr-val" id="cr-gross">₦1,250,000</div>
+        </div>
+        <div class="cr-row">
+          <div>
+            <div class="cr-lbl">Stackr fee (<span id="cr-pct">8</span>%)</div>
+            <div class="cr-fee" id="cr-fee-note">Free plan</div>
+          </div>
+          <div class="cr-val" id="cr-fee" style="color:var(--dim)">−₦100,000</div>
+        </div>
+        <div class="cr-row">
+          <div class="cr-lbl" style="font-weight:600;color:var(--ink)">You earn</div>
+          <div class="cr-val big amber" id="cr-earnings">₦1,150,000</div>
+        </div>
+        <div class="cr-annual">
+          <div class="cr-annual-lbl">Annual projection</div>
+          <div class="cr-annual-val" id="cr-annual">₦13,800,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="faq-inner">
+    <div class="slbl reveal">FAQ</div>
+    <h2 class="sh2 reveal">Common <em>questions.</em></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Is there a minimum earning before I can withdraw?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">No minimum. As soon as a subscriber pays, those earnings are available for payout. You can withdraw same day, every day, or let it accumulate — your choice. Payouts go directly to your Nigerian or Ghanaian bank account.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">How does the revenue share compare to Substack?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Substack takes 10% plus Stripe's payment processing fee (which adds another 2–3% and often doesn't work for African readers anyway). Our Free plan takes 8% with local payment processing included. Pro is 5% all-in. And we actually pay your bank account.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">What payment methods can my readers use?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Nigerian readers can pay via bank transfer, Paystack (card, bank, USSD), or direct debit. Ghanaian readers can pay via MTN Mobile Money, Vodafone Cash, or card. Readers elsewhere can pay via international card in USD. No Stripe required.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Can I migrate from Substack or another platform?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. We have an import tool that pulls your subscriber list and past issues from Substack, Mailchimp, and ConvertKit. Migration typically takes under 10 minutes. Your existing free subscribers are imported; paid subscribers are prompted to resubscribe through Stackr.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">What happens if I want to cancel?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">You can export all your subscriber data and issue content at any time. If you cancel Pro, you revert to Free — your newsletter stays active and your subscribers remain yours. We don't hold your audience hostage.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="cta-inner">
+    <div class="cta-eyebrow"><span class="eline"></span>Start today<span class="eline"></span></div>
+    <h2 class="reveal">Start free. <em>Upgrade when it makes sense.</em></h2>
+    <p class="reveal">No credit card, no contracts, no risk. Set up your newsletter in 5 minutes and start earning from day one.</p>
+    <a href="stackr.html#cta" class="btn-amber reveal">Start writing for free →</a>
+    <div class="cta-note reveal">Free plan forever · Pro from $12/month · Cancel anytime</div>
+  </div>
+</div>
+
+<footer>
+  <div class="fi">
+    <div class="flogo">Stackr<span>.</span></div>
+    <div class="fcopy">© 2025 Stackr Technologies Ltd.</div>
+    <ul class="flinks"><li><a href="stackr.html">Home</a></li><li><a href="stackr-product.html">Product</a></li><li><a href="stackr-stories.html">Stories</a></li><li><a href="stackr-about.html">About</a></li></ul>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.reveal').forEach((el,i)=>{gsap.fromTo(el,{opacity:0,y:24},{opacity:1,y:0,duration:.65,ease:'power2.out',delay:(i%3)*.08,scrollTrigger:{trigger:el,start:'top 87%',toggleActions:'play none none none'}})});
+
+let plan = 'free';
+function setPlan(p) {
+  plan = p;
+  document.getElementById('plan-free').classList.toggle('active', p==='free');
+  document.getElementById('plan-pro').classList.toggle('active', p==='pro');
+  calculate();
+}
+function calculate() {
+  const subs = parseInt(document.getElementById('calc-subs').value);
+  const price = parseInt(document.getElementById('calc-price').value);
+  const fee = plan==='free' ? 0.08 : 0.05;
+  const gross = subs * price;
+  const stackrFee = Math.round(gross * fee);
+  const earn = gross - stackrFee;
+  const annual = earn * 12;
+  const fmt = n => '₦' + n.toLocaleString('en-NG');
+  document.getElementById('sub-display').textContent = subs.toLocaleString();
+  document.getElementById('price-display').textContent = '₦' + price.toLocaleString('en-NG');
+  document.getElementById('cr-gross').textContent = fmt(gross);
+  document.getElementById('cr-fee').textContent = '−' + fmt(stackrFee);
+  document.getElementById('cr-earnings').textContent = fmt(earn);
+  document.getElementById('cr-annual').textContent = fmt(annual);
+  document.getElementById('cr-pct').textContent = plan==='free' ? '8' : '5';
+  document.getElementById('cr-fee-note').textContent = plan==='free' ? 'Free plan' : 'Pro plan';
+}
+calculate();
+
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// Hero animate
+gsap.timeline({delay:.3})
+  .from('.ph-eyebrow',{opacity:0,y:16,duration:.5,ease:'power2.out'})
+  .from('.page-hero h1',{opacity:0,y:28,duration:.75,ease:'power3.out'},'-=.2')
+  .from('.page-hero p',{opacity:0,y:16,duration:.55,ease:'power2.out'},'-=.35');
+
+ScrollTrigger.create({start:80,onEnter:()=>document.querySelector('nav').style.boxShadow='0 2px 20px rgba(15,14,12,0.08)',onLeaveBack:()=>document.querySelector('nav').style.boxShadow='none'});
+</script>
+</body>
+</html>

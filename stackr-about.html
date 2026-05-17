@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackr — About</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0F0E0C;--ink-mid:#3B3731;--cream:#FAFAF5;--cream-mid:#F0EDE4;--white:#FEFEF9;--amber:#E8952A;--amber-h:#D4821A;--amber-l:#FEF3C7;--amber-b:#FCD34D;--muted:#6B6459;--dim:#9A9289;--border:#E2DDD3;--r:10px;--rl:20px}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Fraunces',serif}
+a{color:inherit;text-decoration:none}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.4}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(250,250,245,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nlogo{font-family:'Fraunces',serif;font-weight:700;font-size:1.5rem;letter-spacing:-.5px;color:var(--ink)}
+.nlogo span{color:var(--amber)}
+.nlinks{display:flex;gap:2rem;list-style:none}
+.nlinks a{font-size:.875rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nlinks a:hover{color:var(--ink)}
+.nlinks a.active{color:var(--ink);border-bottom:2px solid var(--amber);padding-bottom:2px}
+.ncta{background:var(--ink);color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:.9rem;padding:.6rem 1.5rem;border-radius:100px;transition:background .2s,transform .2s}
+.ncta:hover{background:var(--ink-mid);transform:translateY(-1px)}
+.reveal{opacity:0;transform:translateY(24px)}
+.btn-ink{background:var(--ink);color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:1rem;padding:.9rem 2rem;border-radius:100px;border:none;cursor:pointer;display:inline-block;transition:background .2s,transform .2s}
+.btn-ink:hover{background:var(--ink-mid);transform:translateY(-2px)}
+footer{background:var(--ink);padding:2.5rem 3rem}
+.fi{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.flogo{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;color:var(--cream)}
+.flogo span{color:var(--amber)}
+.fcopy{font-size:.72rem;color:rgba(255,255,255,.2)}
+.flinks{display:flex;gap:1.5rem;list-style:none}
+.flinks a{font-size:.72rem;color:rgba(255,255,255,.25);transition:color .2s}
+.flinks a:hover{color:rgba(255,255,255,.5)}
+
+/* HERO — full editorial */
+.about-hero{background:var(--cream);padding:10rem 3rem 6rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.ah-blob{position:absolute;top:40%;right:-10%;width:600px;height:500px;background:radial-gradient(ellipse,rgba(232,149,42,.06) 0%,transparent 65%);border-radius:50%;pointer-events:none}
+.ah-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:end;position:relative;z-index:1}
+.ah-left .ah-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+.eline{width:24px;height:1px;background:var(--amber)}
+.ah-left h1{font-size:clamp(2.8rem,5.5vw,5.2rem);font-weight:400;letter-spacing:-2.5px;line-height:1.06;color:var(--ink);margin-bottom:0}
+.ah-left h1 em{font-style:italic;color:var(--amber)}
+.ah-right{padding-bottom:.5rem}
+.ah-mission{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:400;font-style:italic;color:var(--ink);line-height:1.65;border-left:3px solid var(--amber);padding-left:1.5rem;margin-bottom:1.75rem}
+.ah-sub{font-size:.95rem;color:var(--muted);line-height:1.75}
+.ah-founded{display:flex;align-items:center;gap:1rem;margin-top:2rem}
+.ah-year{font-family:'Fraunces',serif;font-size:4rem;font-weight:300;color:var(--border);line-height:1;letter-spacing:-3px}
+.ah-founder-info{font-size:.8rem;color:var(--dim);line-height:1.5}
+.ah-founder-info strong{display:block;color:var(--muted)}
+
+/* NUMBERS */
+.numbers-bar{background:var(--ink);padding:2.5rem 3rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.nb-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nb-stat{text-align:center;padding:.5rem 2rem;border-right:1px solid rgba(255,255,255,.06)}
+.nb-stat:last-child{border-right:none}
+.nb-num{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:400;color:var(--cream);letter-spacing:-1px}
+.nb-lbl{font-size:.75rem;color:rgba(255,255,255,.25);margin-top:.2rem}
+
+/* STORY */
+.story-section{background:var(--white);border-bottom:1px solid var(--border);padding:7rem 3rem}
+.story-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:6rem}
+.story-sticky{position:sticky;top:8rem;align-self:start}
+.slbl{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1rem}
+.story-h{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;letter-spacing:-1px;color:var(--ink);line-height:1.1}
+.story-body{display:flex;flex-direction:column;gap:1.5rem;padding-top:0}
+.story-body p{font-size:1rem;color:var(--muted);line-height:1.85}
+.story-body p.lead{font-size:1.12rem;color:var(--ink);font-weight:500;line-height:1.7}
+.story-pull{border-left:3px solid var(--amber);padding-left:1.5rem;margin:1rem 0}
+.story-pull p{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:400;font-style:italic;color:var(--ink);line-height:1.45}
+
+/* TEAM */
+.team-section{background:var(--cream);border-bottom:1px solid var(--border);padding:6rem 3rem}
+.team-inner{max-width:1200px;margin:0 auto}
+.section-h{font-size:clamp(2rem,4vw,3rem);font-weight:400;letter-spacing:-1.5px;color:var(--ink);margin-bottom:.75rem;line-height:1.1}
+.section-h em{font-style:italic;color:var(--amber)}
+.sp{color:var(--muted);font-size:1.05rem;max-width:52ch;line-height:1.7;margin-bottom:3rem}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.team-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:transform .2s,border-color .2s}
+.team-card:hover{transform:translateY(-4px);border-color:var(--amber-b)}
+.team-avatar{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.team-card:nth-child(1) .team-avatar{background:#1C0F05}
+.team-card:nth-child(2) .team-avatar{background:#0A1C12}
+.team-card:nth-child(3) .team-avatar{background:#14100A}
+.team-card:nth-child(4) .team-avatar{background:#0A0F1C}
+.team-info{padding:1.5rem}
+.team-name{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;color:var(--ink);margin-bottom:.2rem}
+.team-role{font-size:.7rem;font-weight:600;color:var(--amber);display:block;margin-bottom:.6rem;letter-spacing:.5px;text-transform:uppercase}
+.team-bio{font-size:.82rem;color:var(--muted);line-height:1.6}
+.team-prev{font-size:.68rem;color:var(--dim);margin-top:.75rem;display:block}
+
+/* VALUES */
+.values-section{background:var(--white);border-bottom:1px solid var(--border);padding:6rem 3rem}
+.values-inner{max-width:1200px;margin:0 auto}
+.values-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem}
+.value-card{background:var(--cream-mid);border:1.5px solid var(--border);border-radius:var(--rl);padding:2.25rem;transition:border-color .2s}
+.value-card:hover{border-color:var(--amber-b)}
+.value-num{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:300;color:var(--border);line-height:1;margin-bottom:1.25rem;letter-spacing:-2px}
+.value-card h3{font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.5rem}
+.value-card p{font-size:.875rem;color:var(--muted);line-height:1.65}
+
+/* PRESS */
+.press-section{background:var(--cream);border-bottom:1px solid var(--border);padding:5rem 3rem;text-align:center}
+.press-inner{max-width:900px;margin:0 auto}
+.press-label{font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem}
+.press-logos{display:flex;gap:3rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:3rem}
+.press-logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;color:var(--muted);opacity:.4;transition:opacity .2s;letter-spacing:-.5px}
+.press-logo:hover{opacity:.7}
+.press-quote{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:400;font-style:italic;color:var(--ink);line-height:1.55;margin-bottom:.75rem;max-width:640px;margin-left:auto;margin-right:auto}
+.press-source{font-size:.72rem;color:var(--dim)}
+
+/* INVESTORS */
+.investors-section{background:var(--white);border-bottom:1px solid var(--border);padding:5rem 3rem;text-align:center}
+.investors-inner{max-width:900px;margin:0 auto}
+.inv-label{font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem}
+.inv-grid{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.inv-badge{font-family:'Fraunces',serif;font-size:.95rem;font-weight:600;color:var(--muted);background:var(--cream);border:1.5px solid var(--border);padding:.7rem 1.5rem;border-radius:100px}
+
+/* HIRING */
+.hiring-section{background:var(--ink);padding:7rem 3rem;text-align:center}
+.hiring-inner{max-width:700px;margin:0 auto}
+.h-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1.25rem;display:flex;align-items:center;justify-content:center;gap:.6rem}
+.hiring-section h2{font-size:clamp(2.2rem,4vw,3.75rem);font-weight:400;letter-spacing:-2px;line-height:1.06;color:var(--cream);margin-bottom:1.25rem}
+.hiring-section h2 em{font-style:italic;color:var(--amber-b)}
+.hiring-section p{color:rgba(255,255,255,.3);font-size:1rem;margin-bottom:2.5rem;line-height:1.75}
+.btn-amber{background:var(--amber);color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:1rem;padding:.9rem 2rem;border-radius:100px;border:none;cursor:pointer;display:inline-block;transition:background .2s,transform .2s}
+.btn-amber:hover{background:var(--amber-h);transform:translateY(-2px)}
+.roles{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.role-tag{font-size:.72rem;color:rgba(255,255,255,.25);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:.3rem .85rem;border-radius:100px}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}.nlinks{display:none}
+  .about-hero{padding:8rem 1.5rem 5rem}
+  .ah-inner{grid-template-columns:1fr;gap:3rem}
+  .story-inner{grid-template-columns:1fr;gap:2rem}.story-sticky{position:static}
+  .values-grid{grid-template-columns:1fr}
+  .numbers-bar{padding:2rem 1.5rem}
+  .nb-inner{grid-template-columns:1fr 1fr}
+  .nb-stat{border-right:none;border-bottom:1px solid rgba(255,255,255,.06);padding:1rem 0}
+  .story-section,.team-section,.values-section,.press-section,.investors-section,.hiring-section{padding:5rem 1.5rem}
+  footer{padding:2rem 1.5rem}.fi{flex-direction:column;text-align:center}.flinks{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="stackr.html" class="nlogo">Stackr<span>.</span></a>
+  <ul class="nlinks">
+    <li><a href="stackr.html">Home</a></li>
+    <li><a href="stackr-product.html">Product</a></li>
+    <li><a href="stackr-pricing.html">Pricing</a></li>
+    <li><a href="stackr-stories.html">Stories</a></li>
+    <li><a href="stackr-about.html" class="active">About</a></li>
+  </ul>
+  <a href="#hiring" class="ncta">We're hiring</a>
+</nav>
+
+<section class="about-hero">
+  <div class="ah-blob"></div>
+  <div class="ah-inner">
+    <div class="ah-left">
+      <div class="ah-eyebrow" id="aey"><span class="eline"></span>Our mission</div>
+      <h1 id="ah1">We write for Africa.<br>We built for <em>African writers.</em></h1>
+    </div>
+    <div class="ah-right" id="aright">
+      <div class="ah-mission">"Every person who makes quality things deserves to be paid for them. We built Stackr because the tools that exist weren't built for writers on this continent."</div>
+      <div class="ah-sub">Stackr was founded in Lagos in 2022 by two journalists-turned-engineers who were tired of watching talented African writers give away their best work for free — not by choice, but because the payment infrastructure didn't exist to support them.</div>
+      <div class="ah-founded">
+        <div class="ah-year">2022</div>
+        <div class="ah-founder-info"><strong>Founded in Lagos, Nigeria</strong>Chinwe Obi & Emeka Adeyemi<br>Former journalists · Currently building Stackr</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="numbers-bar">
+  <div class="nb-inner">
+    <div class="nb-stat"><div class="nb-num" data-target="2400" data-suffix="+">0</div><div class="nb-lbl">Active newsletters</div></div>
+    <div class="nb-stat"><div class="nb-num" data-prefix="₦" data-target="48" data-suffix="M+">₦0</div><div class="nb-lbl">Paid out to creators</div></div>
+    <div class="nb-stat"><div class="nb-num" data-target="94" data-suffix="k+">0</div><div class="nb-lbl">Paying subscribers</div></div>
+    <div class="nb-stat"><div class="nb-num" data-target="6" data-suffix="">0</div><div class="nb-lbl">African countries</div></div>
+  </div>
+</div>
+
+<!-- STORY -->
+<div class="story-section">
+  <div class="story-inner">
+    <div class="story-sticky reveal">
+      <div class="slbl">Our story</div>
+      <h2 class="story-h">Why we built this.</h2>
+    </div>
+    <div class="story-body">
+      <p class="lead reveal">Chinwe spent four years writing one of Lagos's most-read tech newsletters. At its peak she had 12,000 readers. Her total earnings from writing: zero. Not because people didn't want to pay her — because there was no way for them to.</p>
+      <p class="reveal">Stripe didn't support her Nigerian bank account. Substack's payout system required a US address. Patreon's checkout failed for 80% of her African readers who didn't have international cards. She watched other writers in the US build $10,000/month businesses doing exactly what she was doing. The only difference was geography.</p>
+      <div class="story-pull reveal">
+        <p>"The problem wasn't the writing. The problem was that every tool between a Nigerian writer and her reader's wallet was broken."</p>
+      </div>
+      <p class="reveal">She partnered with Emeka — who had spent three years building payment infrastructure at a Lagos fintech — and they spent eight months solving the actual problem: how do you collect money from a reader in Lagos or Accra, and put it in a writer's Nigerian bank account, same day, with no Stripe account required?</p>
+      <p class="reveal">Stackr launched in November 2022 with a simple premise: if you write something worth paying for, your readers should be able to pay for it — regardless of where they are or what bank account they have. Within six months, 800 newsletters had signed up. Two years later, we've paid out over ₦48 million to African writers across six countries.</p>
+      <p class="reveal">The creator economy has reached Africa. The infrastructure finally has too.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<div class="team-section">
+  <div class="team-inner">
+    <div class="slbl reveal">The team</div>
+    <h2 class="section-h reveal">Writers and engineers. <em>Both sides of the problem.</em></h2>
+    <p class="sp reveal">Our founding team has lived this problem on both sides — as creators who couldn't get paid, and as engineers who built the payment rails to fix it.</p>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">✍️</div>
+        <div class="team-info">
+          <div class="team-name">Chinwe Obi</div>
+          <span class="team-role">CEO & Co-founder</span>
+          <p class="team-bio">Former tech journalist and newsletter writer. Founded TechLagos, one of Nigeria's most-read tech newsletters, before building Stackr to solve her own problem.</p>
+          <span class="team-prev">Previously: TechLagos · Guardian Nigeria · Techpoint Africa</span>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">⚙️</div>
+        <div class="team-info">
+          <div class="team-name">Emeka Adeyemi</div>
+          <span class="team-role">CTO & Co-founder</span>
+          <p class="team-bio">3 years building payment infrastructure at a Lagos fintech. Architected Stackr's payment rails and the local collection system that makes Naira, Cedis, and Shilling subscriptions possible.</p>
+          <span class="team-prev">Previously: Paystack Engineering · Flutterwave</span>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">🎨</div>
+        <div class="team-info">
+          <div class="team-name">Adaeze Okafor</div>
+          <span class="team-role">Head of Product</span>
+          <p class="team-bio">Product designer who spent 4 years building consumer fintech products. Leads Stackr's product and design — obsessed with making the creator experience feel effortless.</p>
+          <span class="team-prev">Previously: PiggyVest Product · Carbon</span>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">📣</div>
+        <div class="team-info">
+          <div class="team-name">Kwesi Mensah</div>
+          <span class="team-role">Head of Growth</span>
+          <p class="team-bio">Built creator communities across West Africa before joining Stackr. Leads writer acquisition and the Stackr creator community across Nigeria, Ghana, and Côte d'Ivoire.</p>
+          <span class="team-prev">Previously: Selar Growth · YC Africa Community</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<div class="values-section">
+  <div class="values-inner">
+    <div class="slbl reveal">What we believe</div>
+    <h2 class="section-h reveal">Three things we <em>won't compromise on.</em></h2>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-num">01</div>
+        <h3>Creators own their audience</h3>
+        <p>Your subscriber list is yours. You can export it anytime, take it anywhere. We don't hold your audience hostage behind our platform — that's not how trust works.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-num">02</div>
+        <h3>Local-first payment design</h3>
+        <p>We build payment flows for how African readers actually pay — Paystack, mobile money, bank transfer, USSD. Not for how Silicon Valley assumes they pay.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-num">03</div>
+        <h3>We win when you win</h3>
+        <p>We only make money when you earn. Revenue share, not monthly subscriptions. Our incentives are perfectly aligned with yours — your growth is literally our growth.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-num">04</div>
+        <h3>African writing deserves infrastructure</h3>
+        <p>The newsletter economy has matured everywhere except where it matters most. We're not filling a gap — we're building the foundation for an entire industry that hasn't existed yet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRESS -->
+<div class="press-section">
+  <div class="press-inner">
+    <div class="press-label">As seen in</div>
+    <div class="press-logos">
+      <div class="press-logo">TechCabal</div>
+      <div class="press-logo">Quartz Africa</div>
+      <div class="press-logo">TechCrunch</div>
+      <div class="press-logo">The Continent</div>
+      <div class="press-logo">Rest of World</div>
+    </div>
+    <div class="press-quote reveal">"Stackr is building what Substack never could in Africa — a platform that actually pays its creators, in the currencies they live in."</div>
+    <div class="press-source reveal">— TechCabal, April 2024</div>
+  </div>
+</div>
+
+<!-- INVESTORS -->
+<div class="investors-section">
+  <div class="investors-inner">
+    <div class="inv-label">Backed by</div>
+    <div class="inv-grid reveal">
+      <div class="inv-badge">Partech Africa</div>
+      <div class="inv-badge">4DX Ventures</div>
+      <div class="inv-badge">Novastar Ventures</div>
+      <div class="inv-badge">Techstars Africa</div>
+      <div class="inv-badge">African Media Fund</div>
+    </div>
+  </div>
+</div>
+
+<!-- HIRING -->
+<div class="hiring-section" id="hiring">
+  <div class="hiring-inner">
+    <div class="h-eyebrow"><span class="eline"></span>We're hiring<span class="eline"></span></div>
+    <h2 class="reveal">Come help build <em>the creator economy for Africa.</em></h2>
+    <p class="reveal">We're a team of 22 across Lagos and Accra. We're looking for people who care about what we're building — not just the opportunity.</p>
+    <a href="#" class="btn-amber reveal">View open roles →</a>
+    <div class="roles reveal">
+      <span class="role-tag">Senior Backend Engineer</span>
+      <span class="role-tag">Product Designer</span>
+      <span class="role-tag">Writer Success Manager</span>
+      <span class="role-tag">Growth (Francophone Africa)</span>
+      <span class="role-tag">Community Lead</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fi">
+    <div class="flogo">Stackr<span>.</span></div>
+    <div class="fcopy">© 2025 Stackr Technologies Ltd. · Lagos · Accra</div>
+    <ul class="flinks"><li><a href="stackr.html">Home</a></li><li><a href="stackr-product.html">Product</a></li><li><a href="stackr-pricing.html">Pricing</a></li><li><a href="stackr-stories.html">Stories</a></li></ul>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.reveal').forEach((el,i)=>{gsap.fromTo(el,{opacity:0,y:24},{opacity:1,y:0,duration:.65,ease:'power2.out',delay:(i%3)*.08,scrollTrigger:{trigger:el,start:'top 87%',toggleActions:'play none none none'}})});
+
+document.querySelectorAll('.nb-num[data-target]').forEach(el=>{
+  const target=parseFloat(el.dataset.target),suffix=el.dataset.suffix||'',prefix=el.dataset.prefix||'',obj={val:0};
+  gsap.to(obj,{val:target,duration:1.8,ease:'power2.out',
+    onUpdate:()=>{el.textContent=prefix+(target>100?Math.round(obj.val):obj.val.toFixed(0))+suffix},
+    scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+});
+
+gsap.timeline({delay:.3})
+  .from('#aey',{opacity:0,x:-16,duration:.5,ease:'power2.out'})
+  .from('#ah1',{opacity:0,y:32,duration:.85,ease:'power3.out'},'-=.2')
+  .from('#aright',{opacity:0,y:24,duration:.7,ease:'power2.out'},'-=.5');
+
+ScrollTrigger.create({start:80,onEnter:()=>document.querySelector('nav').style.boxShadow='0 2px 20px rgba(15,14,12,0.08)',onLeaveBack:()=>document.querySelector('nav').style.boxShadow='none'});
+</script>
+</body>
+</html>
